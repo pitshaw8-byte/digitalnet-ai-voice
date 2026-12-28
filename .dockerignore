@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!server.py
+!voice_api.py
+!index.html
+!api.html
+!openapi.json

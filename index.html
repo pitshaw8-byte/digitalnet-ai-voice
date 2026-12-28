@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DigitalNet AI Voice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23089fee'/%3E%3Cpath d='M6 14v4m5-9v14m5-18v22m5-16v10m5-7v4' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;--ink:#102e51;--muted:#55708a;--blue:#007dc7;--edge:#d7e7f4;--paper:white;--soft:#eef8ff;--bg:#f3f9fe;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif}
+body.dark{color-scheme:dark;--ink:#ebf8ff;--muted:#a3bfd7;--blue:#62caff;--edge:#284661;--paper:#10253b;--soft:#183854;--bg:#091b2c}
+button,input,textarea,select{font:inherit;color:inherit}button,select,a{cursor:pointer}button,a,.row,.brand,h2,header div,nav{display:flex;align-items:center;gap:9px}button,a{justify-content:center;border:1px solid transparent;background:none;border-radius:11px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);transition:.18s}button:hover,a:hover,.active{background:var(--soft);color:var(--blue)}button:disabled{cursor:wait;opacity:.68}svg{width:20px;height:20px;flex:none;vertical-align:middle}header{background:var(--paper);border-bottom:1px solid var(--edge)}.wrap{width:min(1140px,92%);margin:auto}header .wrap{height:76px;justify-content:space-between}.brand{font-size:22px;letter-spacing:-.8px;gap:5px;font-weight:750;white-space:nowrap}.brand b,h2 svg,.blue{color:var(--blue)}.brand svg{background:linear-gradient(145deg,#42cbff,#0280ed);color:white;width:41px;height:41px;padding:6px;border-radius:13px;margin-right:6px;box-shadow:0 4px 12px #159fed30}nav{margin-right:5%}.icon{padding:9px}.border,select{border:1px solid var(--edge);background:var(--paper)}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#e4f6ff,#b4e5ff 70%,#83d2ff);border-radius:23px;padding:30px 36px;margin:28px 0 22px;color:#10355d}.hero p{margin:4px 0;color:#365f80;max-width:60%}h1{margin:0;font-size:clamp(30px,3.1vw,43px);line-height:1.35;letter-spacing:-1.6px}#sky{width:65%;height:100%;position:absolute;right:0;top:0;z-index:-1}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px}.card{background:var(--paper);border:1px solid var(--edge);border-radius:21px;padding:25px;box-shadow:0 6px 22px #315b8607}h2{font-size:19px;letter-spacing:-.45px;margin:0;gap:10px}.between{justify-content:space-between}.script{display:flex;flex-direction:column}.small,small{font-size:13px;color:var(--muted)}.small{padding:6px 9px}.small svg{width:17px}.field{flex:1;display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:15px;margin:20px 0 18px;background:var(--bg);overflow:hidden}.field:focus-within,select:focus{outline:2px solid #4ebffa}textarea{resize:none;width:100%;border:none;outline:none;background:none;flex:1;padding:19px;font-size:17px;line-height:1.95;min-height:228px}textarea::placeholder{color:#7793ac}.field .row{padding:6px 12px 10px 18px}.primary{background:linear-gradient(115deg,#10a9f5,#0879e7);color:white;width:100%;padding:15px;font-size:16px;box-shadow:0 5px 15px #008ae728}.primary:hover{background:#007edc;color:white}.settings h2{margin-bottom:18px}label,.label{font-size:14px;font-weight:600}select{border-radius:11px;padding:11px;width:100%;margin:7px 0 15px;font-size:14px}#voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0 12px;max-height:155px;overflow:auto}.voice{padding:11px 8px;gap:9px;justify-content:flex-start;border:1px solid var(--edge);color:var(--ink);text-align:left;line-height:1.4}.voice span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.voice small{display:block;font-weight:400;font-size:12px}.voice i{display:grid;place-items:center;border-radius:50%;background:#d8efff;color:#087ad1;width:34px;height:34px;flex:none}.voice.f i{background:#f2e4ff;color:#9451cf}.voice.active{border-color:#17aaff;background:var(--soft);box-shadow:inset 0 0 0 1px #17aaff}.meter{margin:11px 0 0}.value{color:var(--blue);background:var(--soft);font-size:13px;font-weight:600;padding:3px 9px;border-radius:7px}input{accent-color:#059fee}input[type=range]{width:100%;margin:10px 0;cursor:pointer;height:5px}.check{margin-top:17px;padding-top:14px;border-top:1px solid var(--edge)}input[type=checkbox]{width:18px;height:18px}.result{margin-top:18px}.downloads{flex-wrap:wrap;margin-top:13px}audio{width:100%;height:41px;margin-top:14px}.downloads a{color:var(--blue);background:var(--soft)}footer{padding:24px 0 36px;color:var(--muted);font-size:13px}#status{color:var(--blue);margin-top:10px}#status:empty,[hidden]{display:none!important}.err{color:#d54141!important}.excerpt{word-break:break-word;white-space:pre-wrap;margin:7px 0}.dark .hero{background:linear-gradient(100deg,#153758,#14527d);color:white}.dark .hero p{color:#c6e5ff}html[lang=my] *{letter-spacing:0}html[lang=my] h1{font-size:30px;line-height:1.9}
+@media(max-width:900px){.grid{grid-template-columns:1.35fr 1fr;gap:14px}.card{padding:17px}nav{margin:0}.brand{font-size:19px}}
+@media(max-width:740px){header .wrap{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}nav{order:3;width:100%}nav button{flex:1;padding:7px}.grid{display:flex;flex-direction:column}.script{display:contents}.edit{order:1}.settings{order:2}.submit{order:3}.card{border-radius:16px}.hero{margin:15px 0;padding:18px}.hero p{font-size:13px;max-width:72%}#sky{right:-22%;opacity:.8;width:78%}.field{margin:12px 0 0}textarea{min-height:160px;padding:12px}.brand svg{width:35px;height:35px}.brand{font-size:17px}.icon{padding:6px}header button{padding:7px 8px}.row{gap:5px}h2{font-size:17px}.script.card{padding:0}.edit{padding:16px;background:var(--paper);border-radius:16px;border:1px solid var(--edge)}.small{font-size:12px}html[lang=my] h1{font-size:21px}}
+@media(min-width:741px){.edit{display:flex;flex:1;flex-direction:column}}
+@media(min-width:741px) and (max-height:850px){
+header .wrap{height:61px}.hero{margin:14px 0;padding:14px 28px}h1{font-size:32px}.hero p{margin:0}.card{padding:18px 22px}.settings h2{margin:0}select{margin:4px 0 6px;padding:8px}#voices{margin:4px 0 6px}.meter{margin-top:4px}.check{margin-top:7px;padding-top:7px}.field{margin:10px 0 12px}textarea{min-height:135px}.voice{padding:7px}.primary{padding:12px}footer{padding:15px 0}
+}
+@media(max-width:740px){#sky{opacity:.45}.hero p{max-width:80%}.voice{padding:9px 5px;gap:5px}.settings,.edit{min-width:0}}
+#presets{display:flex;gap:4px;margin:3px 0 12px}#presets button{padding:5px 0;font-size:12px;border-radius:8px;flex:1;border-color:var(--edge)}#presets .active{border-color:var(--blue)}#progress{width:100%;height:9px;accent-color:#09a3ed}#status{font-size:14px;flex:1;text-align:right}.field .row .row{padding:0}.field{min-width:0}.script,.edit,.settings{min-width:0}.field>.row{flex-wrap:wrap}#stop{margin-top:10px}textarea{overflow-wrap:anywhere}#count{font-variant-numeric:tabular-nums}
+@media(max-width:450px){.field>.row{padding:4px 8px}#count{font-size:12px}.field .small{padding:6px}}
+#speed{gap:6px;padding:2px 9px}#speed:after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px}#speed[aria-expanded=true]:after{transform:rotate(225deg);margin-top:3px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}footer span{flex:1 1 500px}@media(max-width:900px){nav{gap:4px}nav button,nav .api-link{padding:7px 8px;white-space:nowrap}}@media(max-width:420px){nav button,nav .api-link{font-size:13px;gap:5px;padding:7px 4px}}@media(max-width:360px){nav svg{display:none}}
+#restore{background:var(--paper);padding:12px 18px;border:1px solid var(--edge);border-radius:16px;flex-wrap:wrap;margin-bottom:16px}#restore strong{margin-right:auto}#more{margin:16px auto}
+</style>
+<header><div class="wrap"><div class="brand"><i data-i="wave"></i>DigitalNet <b>AI Voice</b></div><nav><button id="studio" class="active" data-i="mic" data-t="Voice Studio|အသံဖန်တီးရန်"></button><button id="history" data-i="clock" data-t="History|မှတ်တမ်း"></button><a class="api-link" href="/api" target="_blank" rel="noopener noreferrer" title="API Documentation"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>API</a></nav><div><button id="locale" class="border">မြန်မာ</button><button class="icon border" id="theme" aria-label="Theme" data-i="moon"></button></div></div></header>
+<main class="wrap">
+<section class="hero"><svg viewBox="0 0 700 160" preserveAspectRatio="none" id="sky" aria-hidden="true"></svg><h1 id="title" data-t="Text to Speech|စာသားမှ အသံသို့"></h1><p id="sub" data-t="Turn your words into natural AI voices and synced subtitles.|စာသားကို AI အသံနဲ့ အချိန်ကိုက်စာတန်းအဖြစ် ပြောင်းလိုက်ပါ။"></p></section>
+<div id="create"><div id="restore" class="row" hidden><span data-t="Unfinished audio in this tab|ဤစာမျက်နှာရှိ မပြီးသေးသောအသံ"></span><strong id="savedCount"></strong><button id="recover" class="blue border" data-t="Resume|ဆက်လုပ်မည်"></button><button id="discard" data-t="Discard|ဖယ်မည်"></button></div><div class="grid">
+<section class="card script"><div class="edit"><div class="row between"><h2 data-i="edit" data-t="Your text|စာသား"></h2><button class="small blue" id="sample" data-i="spark" data-t="Try sample|နမူနာထည့်ရန်"></button></div>
+<div class="field"><textarea id="script" aria-label="Text" spellcheck="false"></textarea><div class="row between"><small id="count">0</small><div class="row"><input type="file" id="file" accept=".txt,text/plain" hidden><button id="upload" class="small blue" data-t="Open TXT|TXT ဖွင့်ရန်"></button><button class="small" id="clear" data-i="trash" data-t="Clear|ရှင်းမည်"></button></div></div></div></div>
+<div class="submit"><button id="generate" class="primary" data-i="wave" data-t="Generate Audio|အသံထုတ်မည်"></button><progress id="progress" hidden></progress><div class="row between"><button hidden class="small border" id="stop" data-t="Stop|ရပ်မည်"></button><div id="status" role="status"></div></div></div></section>
+<section class="card settings"><div class="row between"><h2 data-i="tune" data-t="Voice settings|အသံဆက်တင်"></h2><button class="small" id="reset" data-i="reset" data-t="Reset|မူလအတိုင်း"></button></div>
+<label for="language" data-t="Language|ဘာသာစကား"></label><select id="language"></select>
+<div class="row between"><span class="label" data-t="Voice|အသံ"></span><button id="preview" class="small blue" data-i="play" data-t="Preview|နားထောင်ရန်"></button></div><div id="voices"></div>
+<div class="row between meter"><label for="rate" data-t="Speed|အမြန်နှုန်း"></label><button type="button" class="value" id="speed" aria-controls="presets" aria-expanded="false" title="Speed presets"></button></div><input type="range" id="rate" min="50" max="300" step="5" value="100"><div id="presets" hidden><button type="button" value="50">0.5×</button><button type="button" value="100">1×</button><button type="button" value="125">1.25×</button><button type="button" value="150">1.5×</button><button type="button" value="200">2×</button><button type="button" value="300">3×</button></div>
+<div class="row between meter"><label for="pitch" data-t="Pitch|အသံအနိမ့်အမြင့်"></label><span class="value" id="hz"></span></div><input type="range" id="pitch" min="-50" max="50" value="0">
+<label class="row between check"><span data-t="Auto-play audio|အလိုအလျောက် ဖွင့်မည်"></span><input id="autoplay" type="checkbox"></label></section>
+</div><div id="output"></div></div>
+<div id="past" hidden><div class="row between"><small data-t="Last 50 results on this browser|ဤဘရောက်ဇာရှိ နောက်ဆုံးဖိုင် ၅၀"></small><button id="erase" data-i="trash" data-t="Clear all|အားလုံးဖျက်ရန်"></button></div><div id="items"></div></div>
+<footer><span data-t="Text is sent to Microsoft via DigitalNet for speech synthesis. Results are saved in this browser only. Powered by the unofficial edge-tts client.|အသံထုတ်ရန် စာသားကို DigitalNet မှတစ်ဆင့် Microsoft သို့ ပို့ပါသည်။ ရလဒ်များကို ဤဘရောက်ဇာတွင်သာ သိမ်းပါသည်။ တရားဝင်မဟုတ်သော edge-tts client ကို အသုံးပြုထားပါသည်။"></span></footer></main>
+<script>
+const $=id=>document.getElementById(id),paths={
+wave:'M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4',
+mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8',
+clock:'M3 11a9 9 0 1 1 2 7M3 5v6h5m4-4v6l4 2',
+moon:'M20 15A9 9 0 0 1 9 3a9.4 9.4 0 1 0 11 12Z',
+edit:'M12 4H5Q3 4 3 6v13q0 2 2 2h13q2 0 2-2v-7M9 15l1-4 9-9 3 3-9 9Z',
+spark:'M10 4Q11 13 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2v6M16 5h6',
+trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+tune:'M3 7h3m4 0h11M3 17h11m4 0h3M6 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M14 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7',play:'M6 4v16l14-8Z',down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+user:'M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21a8 7 0 0 1 16 0Z'}
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+let sky='<defs><linearGradient id="g"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".54" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient></defs>'
+for(let i=0;i<23;i++)sky+='<path d="M0 '+(110+i*3)+' C250 '+(100-i*5)+' 310 '+(200-i*6)+' 480 '+(105-i)+' S660 '+(0+i*5)+' 740 '+(42+i*4)+'" fill="none" stroke="url(#g)" stroke-opacity=".48"/>'
+for(let i=-34;i<=34;i++){let h=5+Math.exp(-i*i/310)*(30+53*Math.cos(i*.52)**2+23*Math.sin(i*4)**2);sky+='<rect x="'+(451+i*6.6)+'" y="'+(80-h/2)+'" width="4.4" height="'+h+'" rx="2.2" fill="'+(i%4?'#079cef':'#fff')+'"/>'}
+for(let [x,y,s] of [[280,46,1],[578,32,.85],[625,117,.6],[358,127,.55]])sky+='<path transform="translate('+x+' '+y+') scale('+s+')" fill="white" d="M0 -13 Q1 -1 12 0 Q1 1 0 13Q-1 1 -12 0 Q-1 -1 0 -13"/>'
+$('sky').innerHTML=sky
+function pref(k,v){
+ try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch{return null}
+}
+let my=pref('lang')==='my',past=false,voice='my-MM-ThihaNeural',catalog={'my-MM-ThihaNeural':'Male','my-MM-NilarNeural':'Female'},demo=new Audio(),busy=false
+const tr=s=>s.split('|')[my?1:0],lang=$('language'),scriptBox=$('script'),rate=$('rate'),pitch=$('pitch'),statusBox=$('status')
+const nameOf=k=>k.split('-').slice(2).join('-').replace(/Neural$/,'')
+function renderVoices(){
+ $('voices').replaceChildren()
+ const keys=Object.keys(catalog).filter(k=>k.startsWith(lang.value+'-')).sort((a,b)=>catalog[b].localeCompare(catalog[a]))
+ if(!keys.includes(voice))voice=keys[0]
+ for(let k of keys){
+ let b=document.createElement('button'),f=catalog[k]==='Female'
+ b.className='voice '+(f?'f ':'')+(k===voice?'active':'');b.title=nameOf(k);b.setAttribute('aria-pressed',k===voice)
+ b.innerHTML='<i>'+icon('user')+'</i><span></span>';let span=b.lastChild;span.textContent=nameOf(k)
+ let sm=document.createElement('small');sm.textContent=f?tr('Female|အမျိုးသမီး'):tr('Male|အမျိုးသား');span.append(sm)
+ b.onclick=()=>{voice=k;demo.pause();let scroll=$('voices').scrollTop;renderVoices();$('voices').scrollTop=scroll}
+ $('voices').append(b)}
+}
+function languages(){
+ let dn=Intl.DisplayNames?new Intl.DisplayNames(['en'],{type:'language'}):null
+ let opts=[...new Set(Object.keys(catalog).map(k=>k.split('-').slice(0,2).join('-')))].map(k=>[k,k==='my-MM'?'မြန်မာ • Burmese (Myanmar)':(dn?.of(k)||k)]).sort((a,b)=>a[1].localeCompare(b[1]))
+ lang.replaceChildren(...opts.map(([k,n])=>new Option(n,k)));lang.value=voice.split('-').slice(0,2).join('-');renderVoices()
+}
+function paint(){
+ document.documentElement.lang=my?'my':'en';$('locale').textContent=my?'EN':'မြန်မာ'
+ document.querySelectorAll('[data-t],[data-i]').forEach(el=>{el.innerHTML=(el.dataset.i?icon(el.dataset.i):'')+(el.dataset.t?tr(el.dataset.t):'')})
+ scriptBox.placeholder=tr('Type or paste your text here…|အသံပြောင်းလိုသော စာသားကို ဤနေရာတွင် ထည့်ပါ…')
+ languages();if(past)show(true)
+}
+$('theme').onclick=()=>pref('dark',document.body.classList.toggle('dark'))
+document.body.classList.toggle('dark',pref('dark')==='true')
+$('locale').onclick=()=>{my=!my;pref('lang',my?'my':'en');paint();scriptBox.oninput()}
+lang.onchange=()=>{demo.pause();renderVoices()}
+$('speed').onclick=()=>{
+ const panel=$('presets')
+ panel.hidden=!panel.hidden
+ $('speed').setAttribute('aria-expanded',String(!panel.hidden))
+}
+$('presets').onclick=e=>{if(e.target.value){rate.value=e.target.value;rate.oninput()}}
+$('upload').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ let file=e.target.files[0];if(!file)return
+ e.target.value=''
+ if(scriptBox.value&&!confirm(tr('Replace your text with this file?|ဤဖိုင်ဖြင့် စာသားအစားထိုးမလား။')))return
+ try{scriptBox.value=await file.text();scriptBox.oninput()}catch{statusBox.textContent=tr('Could not read this file.|ဖိုင်ဖတ်မရပါ။')}
+}
+rate.oninput=pitch.oninput=()=>{for(let b of $('presets').children)b.classList.toggle('active',b.value===rate.value);$('speed').textContent=rate.value/100+'×';$('hz').textContent=(+pitch.value>0?'+':'')+pitch.value+' Hz'}
+$('reset').onclick=()=>{rate.value=100;pitch.value=0;rate.oninput();voice='my-MM-ThihaNeural';languages();$('autoplay').checked=false}
+scriptBox.oninput=()=>{$('count').textContent=scriptBox.value.length.toLocaleString('en')+tr(' characters| လုံး');if(!busy)statusBox.textContent=''}
+function sample(){return ({my:'မင်္ဂလာပါ။ ဒီဂျစ်တယ်နက်မှ ကြိုဆိုပါတယ်။ ဒီနေ့မှာ စာသားကနေ အသံဖန်တီးနည်းကို လေ့လာကြပါမယ်။',zh:'你好，欢迎使用我们的语音工作室。',ja:'こんにちは。音声スタジオへようこそ。',ko:'안녕하세요. 음성 스튜디오에 오신 것을 환영합니다.',th:'สวัสดี ยินดีต้อนรับสู่สตูดิโอเสียง',fr:'Bonjour et bienvenue dans notre studio vocal.',es:'Hola, bienvenidos a nuestro estudio de voz.',de:'Hallo und willkommen in unserem Sprachstudio.',hi:'नमस्ते। हमारे स्टूडियो में आपका स्वागत है।'})[lang.value.split('-')[0]]||'Hello, welcome to DigitalNet AI Voice. Turn your words into natural speech.'}
+$('sample').onclick=()=>{if(!scriptBox.value||confirm(tr('Replace your text with a sample?|နမူနာစာသားဖြင့် အစားထိုးမလား။'))){scriptBox.value=sample();scriptBox.oninput()}}
+$('clear').onclick=()=>{if(!busy){checkpoint=null;$('restore').hidden=true;clearDraft().catch(()=>{})}scriptBox.focus();scriptBox.select();if(!document.execCommand('delete'))scriptBox.value='';scriptBox.oninput()}
+paint();rate.oninput();scriptBox.oninput()
+async function loadVoices(){
+ for(let ms of [0,2500,9000]){
+  if(ms)await new Promise(resolve=>setTimeout(resolve,ms))
+  try{
+   const r=await fetch('/voices',{cache:'no-store'})
+   if(!r.ok)continue
+   const v=await r.json()
+   if(!Object.keys(v).length)continue
+   catalog=v
+   if(!catalog[voice])voice=Object.keys(v)[0]
+   languages()
+   if(Object.keys(v).length>2)return
+  }catch{}
+ }
+}
+loadVoices()
+const db=new Promise(resolve=>{let r=indexedDB.open('digitalnetVoice',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips',{keyPath:'id'});r.onblocked=r.onerror=()=>resolve(null);r.onsuccess=()=>resolve(r.result)}).catch(()=>null)
+async function query(method,arg){let d=await db;if(!d)throw Error();return new Promise((ok,no)=>{let tx=d.transaction('clips',method.startsWith('get')?'readonly':'readwrite'),s=tx.objectStore('clips'),r=arg==null?s[method]():s[method](arg);tx.oncomplete=()=>ok(r.result);tx.onabort=()=>no(Error())})}
+function stamp(n,v){return String(Math.floor(n/3600000)).padStart(2,'0')+new Date(n%3600000).toISOString().slice(13,23).replace('.',v?'.':',')}
+function captionText(t,v){
+ const clean=t.trim().replace(/[\r\n]+/g,' ')
+ return v?clean.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'):clean
+}
+function subtitle(cues,v){return (v?'WEBVTT\n\n':'')+cues.map(([a,b,t],i)=> (v?'':i+1+'\n')+stamp(a,v)+' --> '+stamp(Math.max(a+1,Math.min(b,cues[i+1]?.[0]??b)),v)+'\n'+captionText(t,v)+'\n\n').join('')}
+function release(el){el.querySelectorAll('audio,a').forEach(x=>URL.revokeObjectURL(x.src||x.href));el.replaceChildren()}
+function card(c,history){
+ let div=document.createElement('section');div.className='card result'
+ div.innerHTML='<div class="row between"><strong></strong><small></small></div><p class="excerpt"></p><audio controls preload="none"></audio><div class="row downloads"></div>'
+ div.querySelector('strong').textContent=nameOf(c.voice)+' · '+c.rate/100+'× · '+c.pitch+' Hz'
+ div.querySelector('small').textContent=new Date(c.id).toLocaleString()
+ div.querySelector('p').textContent=c.text.slice(0,120)+(c.text.length>120?'…':'')
+ let a=div.querySelector('audio');a.src=URL.createObjectURL(c.blob)
+ let buttons=div.lastChild
+ for(let ext of c.cues.length?['mp3','srt','vtt']:['mp3']){
+ let link=document.createElement('a');link.innerHTML=icon('down')+ext.toUpperCase();link.download='DigitalNet-'+nameOf(c.voice)+'-'+c.id+'.'+ext
+ link.href=ext==='mp3'?a.src:URL.createObjectURL(new Blob([subtitle(c.cues,ext==='vtt')],{type:'text/plain;charset=utf-8'}));buttons.append(link)}
+ if(history){let edit=document.createElement('button');edit.innerHTML=icon('edit')+tr('Reuse|ပြန်သုံးမည်');edit.onclick=()=>{scriptBox.value=c.text;scriptBox.oninput();rate.value=c.rate;pitch.value=c.pitch;rate.oninput();if(catalog[c.voice])voice=c.voice;languages();show(false)};buttons.append(edit)
+ let del=document.createElement('button');del.innerHTML=icon('trash');del.title=tr('Delete|ဖျက်မည်');del.onclick=async()=>{if(confirm(tr('Delete this result?|ဤဖိုင်ကို ဖျက်မလား။'))){try{await query('delete',c.id);show(true)}catch{del.textContent=tr('Retry|ပြန်ကြိုးစားရန်')}}};buttons.append(del)}
+ return div
+}
+let viewNumber=0
+async function show(h){
+ const view=++viewNumber
+ past=h;demo.pause();document.querySelectorAll('audio').forEach(a=>a.pause());$('past').hidden=!h;$('create').hidden=h;$('studio').classList.toggle('active',!h);$('history').classList.toggle('active',h)
+ $('title').textContent=h?tr('Voice history|အသံမှတ်တမ်း'):tr($('title').dataset.t);$('sub').hidden=h
+ let items=$('items');release(items)
+ if(!h)return
+ try{
+  const ids=(await query('getAllKeys')).reverse()
+  if(view!==viewNumber)return
+  if(!ids.length)items.textContent=tr('No audio yet.|အသံဖိုင် မရှိသေးပါ။')
+  async function page(){
+   const rows=await Promise.all(ids.splice(0,8).map(id=>query('get',id)))
+   if(view!==viewNumber)return
+   for(const c of rows)if(c)items.append(card(c,true))
+   if(ids.length){
+    let more=document.createElement('button');more.id='more';more.className='blue border'
+    more.textContent=tr('Show more|ထပ်ပြပါ')
+    more.onclick=()=>{more.remove();page().catch(()=>show(true))}
+    items.append(more)
+   }
+  }
+  await page()
+ }catch{if(view===viewNumber)items.textContent=tr('Storage unavailable|မှတ်တမ်းသိမ်း၍ မရပါ။')}
+}
+$('studio').onclick=()=>show(false);$('history').onclick=()=>show(true)
+$('erase').onclick=async()=>{if(confirm(tr('Remove all saved audio from this browser?|သိမ်းထားသော အသံအားလုံး ဖျက်မလား။'))){try{await query('clear');show(true)}catch{$('items').textContent=tr('Storage unavailable|မှတ်တမ်းသိမ်း၍ မရပါ။')}}}
+function splitText(text){
+ const list=[],seg=typeof Intl.Segmenter==='function'?new Intl.Segmenter('my',{granularity:'grapheme'}):null
+ for(let pos=0;pos<text.length;){
+  let end=Math.min(pos+900,text.length)
+  if(end<text.length){
+   let s=text.slice(pos,end),cut=0
+   for(let re of [/[။。！？!?…\n]+|[.](?=\s)/gu,/[၊,;，；\s]/gu]){
+    let last=0
+    for(let m of s.matchAll(re))last=m.index+m[0].length
+    if(last>=480){cut=last;break}
+   }
+   if(!cut){
+    let window=text.slice(pos,end+150)
+    cut=seg?seg.segment(window).containing(899).index:0
+    if(!cut)cut=s.length-(/[\uD800-\uDBFF]$/.test(s)?1:0)
+   }
+   end=pos+cut
+  }
+  let part=text.slice(pos,end).trim()
+  if(part)list.push(part)
+  pos=end
+ }
+ return list
+}
+function appendPart(job,part,data){
+ let bytes=Uint8Array.from(atob(data.audio),x=>x.charCodeAt(0))
+ let ms=data.duration||bytes.length/6
+ if(!ms||bytes.length%144||bytes.length!==ms*6)throw Error('Incomplete audio')
+ let cues=data.cues.filter(([a,b])=>a>=0&&a<ms&&b>a)
+ if(!cues.length)cues=[[0,ms,part]]
+ for(let [a,b,t] of cues){
+  let prev=job.cues.at(-1)
+  if(prev&&prev[0]>=job.elapsed+a){prev[2]+=' '+t;continue}
+  job.cues.push([job.elapsed+a,job.elapsed+Math.min(ms,b),t])
+ }
+ job.audio.push(new Blob([bytes],{type:'audio/mpeg'}))
+ job.elapsed+=ms
+}
+let controller=null,checkpoint=null
+// One record per part. No audio or script is put in sessionStorage.
+const sessionId=(()=>{
+ try{
+  if(!sessionStorage.dnVoiceSession)sessionStorage.dnVoiceSession=crypto.randomUUID()
+  return sessionStorage.dnVoiceSession
+ }catch{return null}
+})()
+const draftStore=new Promise(resolve=>{
+ if(!sessionId)return resolve(null)
+ const r=indexedDB.open('digitalnetVoiceProgress',1)
+ r.onupgradeneeded=()=>{r.result.createObjectStore('jobs');r.result.createObjectStore('parts')}
+ r.onsuccess=()=>resolve(r.result)
+ r.onerror=r.onblocked=()=>resolve(null)
+}).catch(()=>null)
+function draftTx(db,write,fn){
+ return new Promise((ok,no)=>{
+  const tx=db.transaction(['jobs','parts'],write?'readwrite':'readonly')
+  const req=fn(tx.objectStore('jobs'),tx.objectStore('parts'))
+  tx.oncomplete=()=>ok(req?.result)
+  tx.onabort=()=>no(tx.error)
+ })
+}
+const partRange=id=>IDBKeyRange.bound([id,0],[id,Number.MAX_SAFE_INTEGER])
+async function clearDraft(id=sessionId){
+ const d=await draftStore
+ if(d&&id)await draftTx(d,true,(jobs,parts)=>{jobs.delete(id);parts.delete(partRange(id))})
+}
+async function savePart(job,start){
+ if(job.parts.length<2||job.unsaved)return
+ const db=await draftStore
+ if(!db)return
+ const n=job.audio.length
+ try{
+  await draftTx(db,true,(jobs,parts)=>{
+   if(n===1)parts.delete(partRange(sessionId))
+   jobs.put({settings:job.settings,count:n,updated:Date.now(),total:job.parts.length},sessionId)
+   parts.put({blob:job.audio[n-1],cues:job.cues.slice(start)},[sessionId,n])
+  })
+ }catch{job.unsaved=true;await clearDraft().catch(()=>{})}
+}
+async function offerRestore(){
+ const db=await draftStore
+ if(!db)return
+ let meta
+ await draftTx(db,true,(jobs,parts)=>{
+  const cursor=jobs.openCursor()
+  cursor.onsuccess=()=>{
+   const entry=cursor.result
+   if(!entry)return
+   if(Date.now()-entry.value.updated>=86400000){parts.delete(partRange(entry.key));entry.delete()}
+   else if(entry.key===sessionId)meta=entry.value
+   entry.continue()
+  }
+ })
+ if(!meta||busy||checkpoint)return
+ const box=$('restore')
+ box.hidden=false
+ $('savedCount').textContent=meta.count+' / '+meta.total
+ $('discard').onclick=async()=>{await clearDraft().catch(()=>{});box.hidden=true}
+ $('recover').onclick=async()=>{
+  if(busy)return
+  if(scriptBox.value&&scriptBox.value.trim()!==meta.settings.text&&!confirm(tr('Replace current text with your unfinished script?|လက်ရှိစာသားကို မပြီးသေးသောစာသားဖြင့် အစားထိုးမလား။')))return
+  $('recover').disabled=true
+  try{
+   const list=await draftTx(db,false,(_,parts)=>parts.getAll(partRange(sessionId)))
+   if(busy||box.hidden)return
+   const parts=splitText(meta.settings.text)
+   if(list.length!==meta.count||parts.length!==meta.total||list.some(p=>!p.blob.size||p.blob.size%144))throw Error()
+   const c=meta.settings
+   if(!catalog[c.voice]){statusBox.textContent=tr('Voice list unavailable. Retry shortly.|အသံစာရင်း မရသေးပါ။ ခဏနေ ပြန်ကြိုးစားပါ။');return}
+   checkpoint={settings:c,parts,audio:list.map(p=>p.blob),elapsed:list.reduce((n,p)=>n+p.blob.size/6,0),cues:list.flatMap(p=>p.cues)}
+   rate.value=c.rate;pitch.value=c.pitch;rate.oninput();voice=c.voice;languages()
+   scriptBox.value=c.text;scriptBox.oninput();box.hidden=true
+   await run(false)
+  }catch{statusBox.textContent=tr('Cannot restore the saved audio.|သိမ်းထားသော အသံကို ပြန်ယူ၍ မရပါ။')}
+  finally{$('recover').disabled=false}
+ }
+}
+offerRestore().catch(()=>{})
+
+
+function waitForRetry(ms,signal){
+ return new Promise((ok,no)=>{
+  function cancel(){clearTimeout(timer);no(Error('cancelled'))}
+  let timer=setTimeout(()=>{signal.removeEventListener('abort',cancel);ok()},ms)
+  signal.addEventListener('abort',cancel,{once:true})
+ })
+}
+async function requestPart(c,part,signal,label){
+ for(let attempt=0;;attempt++){
+  if(signal.aborted)throw Error('cancelled')
+  statusBox.textContent=label
+  let retry=2**(attempt+1)
+  const timeout=new AbortController()
+  const abort=()=>timeout.abort()
+  signal.addEventListener('abort',abort,{once:true})
+  const timer=setTimeout(abort,165000)
+  try{
+   const response=await fetch('/speak',{method:'POST',headers:{'Content-Type':'application/json'},signal:timeout.signal,body:JSON.stringify({text:part,voice:c.voice,rate:c.rate,pitch:c.pitch})})
+   if(response.ok){
+    const result=await response.json()
+    if(!result.audio||!Array.isArray(result.cues)||result.audio.length!==result.duration*8)throw Error('Invalid audio')
+    return result
+   }
+   if(response.status===429)retry=Number(response.headers.get('Retry-After'))||10
+   throw Error(response.status)
+  }catch(e){
+   if(signal.aborted||attempt>=3||['400','401','403','413','415'].includes(e.message))throw e
+   statusBox.textContent=label+' · '+tr('Retrying in |ပြန်ကြိုးစားမည် ')+retry+'s'
+   await waitForRetry(retry*1000,signal)
+  }finally{clearTimeout(timer);signal.removeEventListener('abort',abort)}
+ }
+}
+$('stop').onclick=()=>controller?.abort()
+async function run(preview){
+ if(busy)return
+ let text=preview?(scriptBox.value.trim()||sample()).slice(0,110).replace(/[\uD800-\uDBFF]$/,''):scriptBox.value.trim()
+ statusBox.className=''
+ if(!text){statusBox.textContent=tr('Enter your text first.|စာသားထည့်ပေးပါ။');scriptBox.focus();return}
+ if(!preview&&!$('restore').hidden&&!confirm(tr('Start over and replace your unfinished audio?|မပြီးသေးသော အသံဖိုင်အစား အသစ်စမလား။')))return
+ busy=$('generate').disabled=$('preview').disabled=true;demo.pause();document.querySelectorAll('audio').forEach(a=>a.pause())
+ controller=new AbortController()
+ const signal=controller.signal
+ let c={text,voice,rate:+rate.value,pitch:+pitch.value}
+ $('stop').hidden=false
+ try{
+ let match=checkpoint&&Object.keys(c).every(k=>c[k]===checkpoint.settings[k])
+ let job=!preview&&match?checkpoint:{settings:{...c},parts:splitText(text),audio:[],elapsed:0,cues:[]}
+ if(!preview){
+  if(!match){$('restore').hidden=true;await clearDraft().catch(()=>{})}
+  checkpoint=job
+ }
+ let bar=$('progress')
+ bar.hidden=preview||job.parts.length===1;bar.max=job.parts.length;bar.value=job.audio.length
+ while(job.audio.length<job.parts.length){
+  let n=job.audio.length,part=job.parts[n]
+  let label=preview?tr('Preparing preview…|နမူနာ အသံထုတ်နေသည်…'):tr('Generating audio…|အသံဖန်တီးနေပါသည်…')+' '+(n+1)+' / '+job.parts.length
+  let data=await requestPart(c,part,signal,label)
+  if(signal.aborted)throw Error('cancelled')
+  const firstCue=job.cues.length
+  appendPart(job,part,data)
+  if(!preview)await savePart(job,firstCue)
+  if(signal.aborted)throw Error('cancelled')
+  bar.value=job.audio.length
+ }
+ c.blob=new Blob(job.audio,{type:'audio/mpeg'});c.cues=job.cues;c.id=Date.now()
+ statusBox.textContent=''
+ if(preview){URL.revokeObjectURL(demo.src);demo.src=URL.createObjectURL(c.blob);await demo.play();return}
+ checkpoint=null
+ await clearDraft().catch(()=>{})
+ let out=$('output');release(out);out.append(card(c,false));out.scrollIntoView({block:'nearest',behavior:'smooth'})
+ if($('autoplay').checked&&!past)out.querySelector('audio').play().catch(()=>{})
+ try{await query('put',c);let ids=await query('getAllKeys');for(let i of ids.slice(0,-50))await query('delete',i);if(past)show(true)}catch{statusBox.textContent=tr('History unavailable. Download your file now.|မှတ်တမ်းမသိမ်းနိုင်ပါ။ ဖိုင်ကို ဒေါင်းလုဒ်လုပ်ပါ။')}
+ }catch(e){
+ statusBox.className=signal.aborted?'':'err'
+ statusBox.textContent=signal.aborted?tr('Stopped.|ရပ်ထားပါသည်။'):tr('Audio unavailable. Please retry.|အသံမရပါ။ ပြန်ကြိုးစားပါ။')
+ if(!preview&&checkpoint?.audio.length)statusBox.textContent+=' '+tr('Keep your text and settings unchanged and press Generate Audio to resume in this tab.|ဤစာမျက်နှာတွင် စာသားနှင့် ဆက်တင် မပြောင်းဘဲ အသံထုတ်မည်ကို နှိပ်၍ ဆက်လုပ်နိုင်ပါသည်။')
+ }
+ finally{busy=$('generate').disabled=$('preview').disabled=false;$('progress').hidden=$('stop').hidden=true;controller=null}
+}
+$('generate').onclick=()=>run(false);$('preview').onclick=()=>run(true)
+</script></html>
+
+
+

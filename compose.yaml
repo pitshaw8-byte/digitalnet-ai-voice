@@ -1,0 +1,26 @@
+name: digitalnet-ai-voice
+services:
+  digitalnet-ai-voice:
+    build: .
+    restart: unless-stopped
+    stop_grace_period: 45s
+    healthcheck:
+      test: ["CMD", "python", "-B", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',timeout=4).close()"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+    read_only: true
+    volumes:
+      - ./api-data:/data
+      - ./owner.sha256:/run/voice-owner:ro
+    cap_drop: [ALL]
+    mem_limit: 384m
+    cpus: 0.75
+    ports:
+      - "127.0.0.1:8080:8080"

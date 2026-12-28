@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Developer API · DigitalNet AI Voice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f9ff;font:15px/1.65 "Segoe UI",sans-serif;color:#153552}main,nav{max-width:1030px;margin:auto;padding:0 20px}header,section{background:white;border:1px solid #d9e9f5}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{height:72px;font-size:18px;font-weight:700}a,b{color:#0079c4;text-decoration:none}section{padding:24px;border-radius:18px;margin:18px 0}h1,h2,p{margin:0 0 10px}h1{font-size:34px;letter-spacing:-1px}h2{font-size:20px}p,small{color:#4b6884}small{font-size:13px}.hero{background:linear-gradient(115deg,#e4f6ff,#a5e1ff);margin-top:26px}.hero code{background:#ffffffc9;padding:7px;border-radius:7px}button,input,select,textarea{font:inherit;border-radius:10px;padding:10px 14px;border:1px solid #caddf0;max-width:100%;color:inherit;background:white}button{background:#007dcc;color:white;border:none;font-weight:600;cursor:pointer}button:disabled{opacity:.5}input,select{flex:1;min-width:0}textarea{width:100%;margin:14px 0}audio{width:100%;margin-top:10px}pre{background:#102b45;color:#cff3ff;padding:18px;overflow:auto;border-radius:12px}code{overflow-wrap:anywhere;font-size:14px}.endpoint{border-top:1px solid #e2edf5;padding:10px 0}.endpoint strong{display:inline-block;width:70px;font-size:13px;color:#007ac1}.endpoint p{margin:4px 0 0}summary{cursor:pointer;font-weight:700}#list>div{padding:10px 0;border-bottom:1px solid #d9e9f5;overflow-wrap:anywhere}#list button{color:#b63342;background:#fff1f3}output{display:block;overflow-wrap:anywhere;color:#025988;margin-top:12px;white-space:pre-wrap}footer{margin:20px 0 46px} @media(max-width:600px){.row{display:grid;grid-template-columns:1fr}section{padding:16px}nav{font-size:15px}.hero code{font-size:12px}h1{font-size:28px}}
+.connect>summary{display:flex;align-items:center;justify-content:space-between;list-style:none}.connect>summary::-webkit-details-marker{display:none}.connect>summary h2{margin:0}.connect>summary::after{content:"";width:8px;height:8px;border:solid #0079c4;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:6px}.connect[open]>summary::after{transform:rotate(225deg)}.connect[open]>summary{margin-bottom:10px}.connect>summary:focus-visible{outline:2px solid #007dcc;outline-offset:4px}</style>
+<header><nav><a href="/" title="DigitalNet AI Voice">← Voice Studio</a><a href="/api/openapi.json" target="_blank" rel="noopener noreferrer">OpenAPI JSON ↗</a></nav></header>
+<main><section class="hero"><h1>Voice API <small>v1</small></h1><p>စာသားမှ MP3 အသံနှင့် SRT၊ VTT စာတန်းများ ထုတ်ယူရန်</p><code>http://localhost:8080/api/v1</code></section>
+<section><h2>Try a voice</h2><p>Use your app key. Keys entered here stay in this tab and are sent only to this API.</p>
+<div class="row"><input type="password" id="token" autocomplete="off" aria-label="App API key" placeholder="App key · dn_live_…"><select id="voice" aria-label="Voice"><option value="my-MM-ThihaNeural">Thiha · မြန်မာ</option><option value="my-MM-NilarNeural">Nilar · မြန်မာ</option></select><button id="voices">All voices</button></div>
+<textarea id="text" rows="3" aria-label="Text">မင်္ဂလာပါ။ ဒီဂျစ်တယ်နက်မှ ကြိုဆိုပါတယ်။</textarea>
+<div class="row"><button id="go">Generate MP3</button><a id="save" download="DigitalNet.mp3" hidden>Download MP3 ↓</a></div><output id="status" role="status"></output><audio id="player" controls hidden></audio></section>
+<section><details class="connect"><summary><h2>Connect your app</h2></summary><p>Send <code>Authorization: Bearer YOUR_APP_KEY</code> on every request, including downloads. Keep permanent keys in your backend or secret store. For websites and mobile apps, use a backend proxy. Never embed the owner key.</p>
+<pre>curl -fsS http://localhost:8080/api/v1/speech \
+  -H "Authorization: Bearer $DIGITALNET_VOICE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"text":"မင်္ဂလာပါ။","voice":"my-MM-ThihaNeural","rate":100,"pitch":0}' \
+  -o voice.mp3</pre>
+<p>Only <code>text</code> is required. The defaults are shown above. Rate is an integer percentage from 50 to 300. Pitch is an integer from −50 to +50 Hz.</p>
+<div class="endpoint"><strong>GET</strong><code>/voices</code><p>Voice IDs mapped to gender. Use the exact ID as voice.</p></div>
+<div class="endpoint"><strong>POST</strong><code>/speech</code><p>Returns binary MP3. For calls that may take over 85 seconds, use jobs.</p></div>
+<div class="endpoint"><strong>POST</strong><code>/jobs</code><p>Same JSON body. Returns 202 with id and url. Set an optional Idempotency-Key per submission to safely retry while the job exists.</p></div>
+<div class="endpoint"><strong>GET</strong><code>/jobs/{id}</code><p>Poll every 5 seconds. Check status, parts_done and parts_total. On completed, fetch files.mp3, files.srt or files.vtt. Stop polling on failed.</p></div>
+<div class="endpoint"><strong>GET</strong><code>/jobs/{id}/mp3 · /jobs/{id}/srt · /jobs/{id}/vtt</code><p>Download with the same app key that created the job. Files expire 24 hours after completion. expires_at is Unix time in seconds.</p></div>
+<div class="endpoint"><strong>DELETE</strong><code>/jobs/{id}</code><p>Cancel work and remove all results immediately.</p></div>
+<details><summary>n8n · HTTP Request configuration</summary><p>Create a Header Auth credential named Authorization with value Bearer followed by a space and your app key. POST JSON to /speech and choose Response Format → File. For long scripts, POST /jobs, Wait 5 seconds, GET the returned url, then use an IF or Switch node on status. Download the file URLs with the same credential.</p></details>
+<details><summary>Limits and errors</summary><p>8 MiB per JSON request. Split larger payloads. Five unfinished jobs per key, 20 POST and 180 other requests per minute per key. 400 invalid JSON or input, 401 invalid key, 403 owner access required, 404 unavailable job, 409 not ready or conflicting idempotency key, 413 payload too large, 429 wait and retry, 502 upstream error, 504 use jobs. Errors return an error string.</p></details></details></section>
+<section><details><summary>Owner · App key management</summary><p>Owner key ဖြင့် app တစ်ခုစီအတွက် key သီးသန့်ထုတ်ပါ။ အသစ်ထုတ်ထားသော key ကို တစ်ကြိမ်သာ ပြပါမည်။</p>
+<div class="row"><input type="password" id="owner" autocomplete="off" placeholder="Owner key" aria-label="Owner key"><input id="name" maxlength="80" placeholder="App name" aria-label="App name"><button id="new">Create key</button><button id="refresh">List keys</button></div>
+<output id="notice"></output><div id="list"></div>
+<p><code>GET /keys</code> lists IDs. <code>POST /keys</code> takes {"name":"My App"}. <code>DELETE /keys/{id}</code> revokes a key and deletes that app’s jobs.</p></details></section>
+<footer><small>Speech synthesis uses Microsoft via the unofficial edge-tts client. Job text is queued on the VPS until processing ends. Results are kept for 24 hours unless deleted sooner. Avoid sensitive text. Verify usage rights before commercial use.</small></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+async function call(path,method='GET',body,admin=false){
+ const key=$(admin?'owner':'token').value.trim()
+ if(!key)throw Error('Enter a key first.')
+ let r=await fetch('/api/v1/'+path,{method,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(body)})
+ if(!r.ok)throw Error(r.status+' · '+((await r.json()).error||'Request failed'))
+ return r.status===204?null:path==='speech'?r.blob():r.json()
+}
+function bind(id,output,fn){$(id).onclick=async()=>{let el=$(id);el.disabled=true;$(output).textContent='Working…';try{await fn()}catch(e){$(output).textContent=e.message}finally{el.disabled=false}}}
+bind('voices','status',async()=>{let v=await call('voices'),old=$('voice').value;$('voice').replaceChildren(...Object.keys(v).sort().map(k=>new Option(k,k)));$('voice').value=old;$('status').textContent=Object.keys(v).length+' voices'})
+bind('go','status',async()=>{let b=await call('speech','POST',{text:$('text').value,voice:$('voice').value});let a=$('player');URL.revokeObjectURL(a.src);a.src=$('save').href=URL.createObjectURL(b);a.hidden=$('save').hidden=false;$('status').textContent='MP3 ready'})
+async function list(){let d=await call('keys','GET',undefined,true);$('list').replaceChildren()
+ for(let k of d.keys){let row=document.createElement('div'),btn=document.createElement('button');row.className='row';btn.textContent='Revoke';row.append(k.name+' · '+k.id,btn);$('list').append(row)
+ btn.onclick=async()=>{if(!confirm('Revoke '+k.name+' and permanently remove all its jobs and downloads?'))return
+ try{await call('keys/'+k.id,'DELETE',undefined,true);$('notice').textContent='Revoked';await list()}catch(e){$('notice').textContent=e.message}}}}
+bind('refresh','notice',async()=>{await list();$('notice').textContent='Keys loaded'})
+bind('new','notice',async()=>{let k=await call('keys','POST',{name:$('name').value},true);$('notice').textContent='Save this key now. It is displayed once.\n'+k.key;$('name').value='';await list().catch(()=>{})})
+</script></html>
