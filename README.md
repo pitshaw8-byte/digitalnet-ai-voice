@@ -2,7 +2,9 @@
 
 [Voice Studio](https://voice.digitalnetmyanmar.tech/) · [API documentation](https://voice.digitalnetmyanmar.tech/api) · [OpenAPI](openapi.json) · [မြန်မာလမ်းညွှန်](GUIDE.my.md) · [Test report](TEST-REPORT.my.txt)
 
-Turn long Burmese scripts into MP3 recordings with synchronized SRT and WebVTT captions. Open a UTF-8 text file, select **Thiha** or **Nilar**, adjust speed and pitch and choose **Generate Audio**. Other languages are available in the voice catalog.
+Turn a UTF-8 script into an MP3 recording with SRT and WebVTT captions. Search for a voice, listen to a sample and choose **Generate Audio**. Long scripts can resume after a refresh.
+
+**[v1.1.0 · Voice library](https://github.com/pitshaw8-byte/digitalnet-ai-voice/releases/tag/v1.1.0)** includes search, gender and language filters, and seven playback styles. The [tested catalog](DigitalNet-309-Voices.csv) contains 309 voices across 75 languages. Burmese has two speakers, Thiha and Nilar. [Compare all 14 Burmese samples](https://github.com/pitshaw8-byte/digitalnet-ai-voice/releases/download/v1.1.0/DigitalNet-Myanmar-Voice-Styles.zip) or [read the voice guide and test results](VOICES.md).
 
 > **Privacy** — The third-party edge-tts client sends text to Microsoft's online speech service. Self-hosting runs the studio and queue locally. Synthesis still requires internet access. Review applicable service terms before processing sensitive material.
 
@@ -18,6 +20,9 @@ Turn long Burmese scripts into MP3 recordings with synchronized SRT and WebVTT c
 
 ## Features
 
+- The voice library opens on all voices with Burmese first. Search by voice, locale or country, or filter by language and gender. Use **Show all** to clear filters. Check the selected voice beside **Preview** before rendering. With an empty editor, Preview plays a sample for the selected language.
+- Natural, Narration, News, Bright, Deep, Soft and Slow reading are speed and pitch presets. They use the selected speaker. To reproduce the sound via the API, send that voice ID and the displayed rate and pitch. For example, Narration uses rate 90 and pitch -6.
+- The voice list comes from the upstream service. The server stores the last successful catalog in the data directory for restarts. The list and language support can change. Audio generation still needs internet access.
 - Sky-blue interface in English and Burmese, theme switcher, voice previews and local History for up to 50 results.
 - Long scripts split at punctuation into chunks of up to 900 JavaScript code units. The studio retries temporary failures. Actual capacity depends on memory, storage and the upstream service.
 - Refresh the same tab and press **Resume** to continue after a saved part. Download finished results before clearing site data.

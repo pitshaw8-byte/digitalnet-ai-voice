@@ -39,7 +39,16 @@ async function call(path,method='GET',body,admin=false){
  return r.status===204?null:path==='speech'?r.blob():r.json()
 }
 function bind(id,output,fn){$(id).onclick=async()=>{let el=$(id);el.disabled=true;$(output).textContent='Working…';try{await fn()}catch(e){$(output).textContent=e.message}finally{el.disabled=false}}}
-bind('voices','status',async()=>{let v=await call('voices'),old=$('voice').value;$('voice').replaceChildren(...Object.keys(v).sort().map(k=>new Option(k,k)));$('voice').value=old;$('status').textContent=Object.keys(v).length+' voices'})
+function setVoices(v){
+ const box=$('voice'),old=box.value
+ const names=Object.keys(v).sort((a,b)=>Number(b.startsWith('my-MM-'))-Number(a.startsWith('my-MM-'))||a.localeCompare(b))
+ if(!names.length)return
+ box.replaceChildren(...names.map(k=>new Option(k,k)))
+ if(names.includes(old))box.value=old
+ $('voices').textContent='All voices ('+names.length+')'
+}
+fetch('/voices',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(setVoices).catch(()=>{})
+bind('voices','status',async()=>{let v=await call('voices');setVoices(v);$('status').textContent=Object.keys(v).length+' voices'})
 bind('go','status',async()=>{let b=await call('speech','POST',{text:$('text').value,voice:$('voice').value});let a=$('player');URL.revokeObjectURL(a.src);a.src=$('save').href=URL.createObjectURL(b);a.hidden=$('save').hidden=false;$('status').textContent='MP3 ready'})
 async function list(){let d=await call('keys','GET',undefined,true);$('list').replaceChildren()
  for(let k of d.keys){let row=document.createElement('div'),btn=document.createElement('button');row.className='row';btn.textContent='Revoke';row.append(k.name+' · '+k.id,btn);$('list').append(row)

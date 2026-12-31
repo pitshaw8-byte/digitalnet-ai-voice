@@ -19,6 +19,20 @@ header .wrap{height:61px}.hero{margin:14px 0;padding:14px 28px}h1{font-size:32px
 #speed{gap:6px;padding:2px 9px}#speed:after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px}#speed[aria-expanded=true]:after{transform:rotate(225deg);margin-top:3px}
 footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}footer span{flex:1 1 500px}@media(max-width:900px){nav{gap:4px}nav button,nav .api-link{padding:7px 8px;white-space:nowrap}}@media(max-width:420px){nav button,nav .api-link{font-size:13px;gap:5px;padding:7px 4px}}@media(max-width:360px){nav svg{display:none}}
 #restore{background:var(--paper);padding:12px 18px;border:1px solid var(--edge);border-radius:16px;flex-wrap:wrap;margin-bottom:16px}#restore strong{margin-right:auto}#more{margin:16px auto}
+#voiceQuery{width:100%;padding:9px 12px;font-size:14px;background:var(--paper);border:1px solid var(--edge);border-radius:11px;outline-color:#4ebffa}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(102px,34%);gap:7px}
+.filters select,#voiceStyle{margin:6px 0;padding:8px 6px;min-width:0}
+.libraryTitle{margin:4px 0}.libraryTitle button,.counts button{padding:4px 7px}
+#clearFilters:disabled{display:none}
+#voices{max-height:172px;overflow-y:auto;overscroll-behavior:contain;gap:6px;margin:5px 0;scrollbar-color:#79bee5 var(--soft);scrollbar-width:thin}
+#voices>small{grid-column:1/-1;padding:12px}
+.voice{padding:7px 6px;gap:6px;min-width:0}.voice i{width:27px;height:27px}
+.voice small{font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.voice span{min-width:0}.voice:focus-visible{outline-offset:-3px}
+.selectedVoice{padding:3px 5px 3px 10px;background:var(--soft);border-radius:11px;margin:9px 0;color:var(--blue)}
+#current{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+#preview{flex-shrink:0}.counts{font-size:14px}#matches{color:var(--muted)}
+@media(max-width:390px){.voice i{display:none}.filters select,#voiceStyle{font-size:13px}}
 </style>
 <header><div class="wrap"><div class="brand"><i data-i="wave"></i>DigitalNet <b>AI Voice</b></div><nav><button id="studio" class="active" data-i="mic" data-t="Voice Studio|အသံဖန်တီးရန်"></button><button id="history" data-i="clock" data-t="History|မှတ်တမ်း"></button><a class="api-link" href="/api" target="_blank" rel="noopener noreferrer" title="API Documentation"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>API</a></nav><div><button id="locale" class="border">မြန်မာ</button><button class="icon border" id="theme" aria-label="Theme" data-i="moon"></button></div></div></header>
 <main class="wrap">
@@ -28,8 +42,14 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 <div class="field"><textarea id="script" aria-label="Text" spellcheck="false"></textarea><div class="row between"><small id="count">0</small><div class="row"><input type="file" id="file" accept=".txt,text/plain" hidden><button id="upload" class="small blue" data-t="Open TXT|TXT ဖွင့်ရန်"></button><button class="small" id="clear" data-i="trash" data-t="Clear|ရှင်းမည်"></button></div></div></div></div>
 <div class="submit"><button id="generate" class="primary" data-i="wave" data-t="Generate Audio|အသံထုတ်မည်"></button><progress id="progress" hidden></progress><div class="row between"><button hidden class="small border" id="stop" data-t="Stop|ရပ်မည်"></button><div id="status" role="status"></div></div></div></section>
 <section class="card settings"><div class="row between"><h2 data-i="tune" data-t="Voice settings|အသံဆက်တင်"></h2><button class="small" id="reset" data-i="reset" data-t="Reset|မူလအတိုင်း"></button></div>
-<label for="language" data-t="Language|ဘာသာစကား"></label><select id="language"></select>
-<div class="row between"><span class="label" data-t="Voice|အသံ"></span><button id="preview" class="small blue" data-i="play" data-t="Preview|နားထောင်ရန်"></button></div><div id="voices"></div>
+<div class="row between libraryTitle"><label for="voiceQuery" data-t="Voice library|အသံစာရင်း"></label><button class="small blue" id="clearFilters" data-t="Show all|အားလုံးပြရန်"></button></div>
+<input type="search" id="voiceQuery" autocomplete="off" spellcheck="false">
+<div class="filters"><select id="language" aria-label="Language"></select><select id="gender" aria-label="Gender"></select></div>
+<div class="row between counts"><small id="matches" aria-live="polite"></small><button id="reloadVoices" class="blue small" hidden data-t="Retry loading|ပြန်ခေါ်မည်"></button></div>
+<div id="voices" role="group" aria-label="Voices"></div>
+<div class="row between selectedVoice"><strong id="current"></strong><button id="preview" class="small blue" data-i="play" data-t="Preview|နားထောင်ရန်"></button></div>
+<button id="alternate" class="small blue border" hidden></button>
+<label for="voiceStyle" data-t="Voice style · Speed &amp; pitch|အသံပုံစံ · အမြန်နှုန်းနှင့် အသံအနိမ့်အမြင့်"></label><select id="voiceStyle"></select>
 <div class="row between meter"><label for="rate" data-t="Speed|အမြန်နှုန်း"></label><button type="button" class="value" id="speed" aria-controls="presets" aria-expanded="false" title="Speed presets"></button></div><input type="range" id="rate" min="50" max="300" step="5" value="100"><div id="presets" hidden><button type="button" value="50">0.5×</button><button type="button" value="100">1×</button><button type="button" value="125">1.25×</button><button type="button" value="150">1.5×</button><button type="button" value="200">2×</button><button type="button" value="300">3×</button></div>
 <div class="row between meter"><label for="pitch" data-t="Pitch|အသံအနိမ့်အမြင့်"></label><span class="value" id="hz"></span></div><input type="range" id="pitch" min="-50" max="50" value="0">
 <label class="row between check"><span data-t="Auto-play audio|အလိုအလျောက် ဖွင့်မည်"></span><input id="autoplay" type="checkbox"></label></section>
@@ -58,25 +78,142 @@ function pref(k,v){
  try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch{return null}
 }
 let my=pref('lang')==='my',past=false,voice='my-MM-ThihaNeural',catalog={'my-MM-ThihaNeural':'Male','my-MM-NilarNeural':'Female'},demo=new Audio(),busy=false
+let previewController=null
+function stopSample(){previewController?.abort();demo.pause()}
 const tr=s=>s.split('|')[my?1:0],lang=$('language'),scriptBox=$('script'),rate=$('rate'),pitch=$('pitch'),statusBox=$('status')
-const nameOf=k=>k.split('-').slice(2).join('-').replace(/Neural$/,'')
-function renderVoices(){
- $('voices').replaceChildren()
- const keys=Object.keys(catalog).filter(k=>k.startsWith(lang.value+'-')).sort((a,b)=>catalog[b].localeCompare(catalog[a]))
- if(!keys.includes(voice))voice=keys[0]
- for(let k of keys){
- let b=document.createElement('button'),f=catalog[k]==='Female'
- b.className='voice '+(f?'f ':'')+(k===voice?'active':'');b.title=nameOf(k);b.setAttribute('aria-pressed',k===voice)
- b.innerHTML='<i>'+icon('user')+'</i><span></span>';let span=b.lastChild;span.textContent=nameOf(k)
- let sm=document.createElement('small');sm.textContent=f?tr('Female|အမျိုးသမီး'):tr('Male|အမျိုးသား');span.append(sm)
- b.onclick=()=>{voice=k;demo.pause();let scroll=$('voices').scrollTop;renderVoices();$('voices').scrollTop=scroll}
- $('voices').append(b)}
+const searchBox=$('voiceQuery'),gender=$('gender'),styleBox=$('voiceStyle')
+const presets=[
+ ['Natural|ပုံမှန်',100,0],
+ ['Narration|ဇာတ်ကြောင်းပြော',90,-6],
+ ['News|သတင်းဖတ်',110,-3],
+ ['Bright|တက်ကြွ',115,10],
+ ['Deep|အသံနက်',95,-18],
+ ['Soft|ညင်သာ',85,6],
+ ['Slow reading|ဖြည်းဖြည်းဖတ်',75,0]
+]
+const localeOf=k=>k.slice(0,k.lastIndexOf('-'))
+const nameOf=k=>k.split('-').at(-1).replace(/Neural$/,'').replace(/Multilingual$/,' Multilingual')
+const norm=s=>s.toLowerCase().normalize('NFC').replace(/[-_(),]/g,' ').replace(/\s+/g,' ').trim()
+const priority=['my-MM','en-US','en-GB','th-TH','ja-JP','zh-CN','ko-KR','hi-IN']
+const weight=l=>priority.includes(l)?priority.indexOf(l):priority.length
+const labelFor=(locale,language)=>{
+ if(locale==='my-MM')return language==='my'?'မြန်မာ (မြန်မာနိုင်ငံ)':'Burmese (Myanmar)'
+ try{return new Intl.DisplayNames([language],{type:'language'}).of(locale)||locale}catch{return locale}
 }
-function languages(){
- let dn=Intl.DisplayNames?new Intl.DisplayNames(['en'],{type:'language'}):null
- let opts=[...new Set(Object.keys(catalog).map(k=>k.split('-').slice(0,2).join('-')))].map(k=>[k,k==='my-MM'?'မြန်မာ • Burmese (Myanmar)':(dn?.of(k)||k)]).sort((a,b)=>a[1].localeCompare(b[1]))
- lang.replaceChildren(...opts.map(([k,n])=>new Option(n,k)));lang.value=voice.split('-').slice(0,2).join('-');renderVoices()
+let directory=[],regions=new Map()
+function syncStyle(){
+ const i=presets.findIndex(([,r,p])=>+rate.value===r&&+pitch.value===p)
+ styleBox.value=i<0?'custom':String(i)
 }
+styleBox.onchange=()=>{
+ const p=presets[styleBox.value]
+ if(p){rate.value=p[1];pitch.value=p[2];rate.oninput();stopSample()}
+}
+function currentVoice(){
+ $('alternate').hidden=true
+ const l=localeOf(voice)
+ $('current').textContent=nameOf(voice)+' · '+(regions.get(l)?.[my?'my':'en']||l)
+ $('current').title=voice
+}
+function suggestOther(k){
+ const candidate=directory.find(r=>r.l===localeOf(k)&&r.k!==k)
+ if(!candidate||k!==voice)return
+ const btn=$('alternate')
+ btn.textContent=tr('Switch to |ပြောင်းသုံးရန် ')+nameOf(candidate.k)+' · '+candidate.l
+ btn.hidden=false
+ btn.onclick=()=>{
+  stopSample()
+  voice=candidate.k
+  searchBox.value='';gender.value='';lang.value=candidate.l
+  renderVoices()
+  statusBox.textContent=''
+ }
+}
+function renderVoices(selectMatch=false){
+ const terms=norm(searchBox.value).split(' ').filter(Boolean)
+ const rows=directory.filter(r=>(!lang.value||r.l===lang.value)&&(!gender.value||r.g===gender.value)&&terms.every(t=>r.q.includes(t)))
+ const grid=$('voices')
+ if(selectMatch&&rows.length&&!rows.some(r=>r.k===voice))voice=rows[0].k
+ grid.replaceChildren()
+ $('matches').textContent=rows.length+' / '+directory.length+tr(' voices| အသံ')
+ $('clearFilters').disabled=!(searchBox.value||lang.value||gender.value)
+ if(!rows.length){
+  let msg=document.createElement('small')
+  msg.textContent=tr('No matching voices. Clear the filters and try again.|ကိုက်ညီသော အသံမရှိပါ။ စစ်ထုတ်ထားတာကို ရှင်းပြီး ထပ်ရှာပါ။')
+  grid.append(msg)
+ }
+ const fragment=document.createDocumentFragment()
+ for(const {k,l,g} of rows){
+  const b=document.createElement('button'),f=g==='Female'
+  b.className='voice '+(f?'f ':'')+(k===voice?'active':'')
+  b.title=regions.get(l)[my?'my':'en']+' · '+k
+  b.dataset.voice=k
+  b.setAttribute('aria-pressed',String(k===voice))
+  b.innerHTML='<i>'+icon('user')+'</i><span></span>'
+  const span=b.lastChild
+  span.textContent=nameOf(k)
+  const sm=document.createElement('small')
+  sm.textContent=l+' · '+(f?tr('Female|အမျိုးသမီး'):tr('Male|အမျိုးသား'))
+  span.append(sm)
+  fragment.append(b)
+ }
+ grid.append(fragment)
+ grid.scrollTop=0
+ currentVoice()
+}
+$('voices').onclick=e=>{
+ const btn=e.target.closest('[data-voice]')
+ if(!btn)return
+ stopSample()
+ const old=$('voices').querySelector('.active')
+ if(old){old.setAttribute('aria-pressed','false');old.classList.remove('active')}
+ voice=btn.dataset.voice
+ btn.classList.add('active');btn.setAttribute('aria-pressed','true')
+ currentVoice()
+}
+function filterChanged(){
+ stopSample()
+ renderVoices(true)
+}
+function clearFilters(){
+ searchBox.value='';gender.value='';lang.value=''
+ renderVoices()
+}
+$('clearFilters').onclick=clearFilters
+searchBox.oninput=()=>{lang.value='';filterChanged()}
+gender.onchange=filterChanged
+lang.onchange=()=>{searchBox.value='';gender.value='';filterChanged()}
+function languages(reset=false){
+ const previous=reset?'':lang.value
+ if(reset){gender.value='';searchBox.value=''}
+ regions=new Map()
+ for(const k of Object.keys(catalog)){
+  const l=localeOf(k)
+  if(!regions.has(l))regions.set(l,{en:labelFor(l,'en'),my:labelFor(l,'my'),count:0})
+  regions.get(l).count++
+ }
+ const options=[...regions].sort((a,b)=>weight(a[0])-weight(b[0])||a[1].en.localeCompare(b[1].en))
+ lang.replaceChildren(new Option(tr('All languages|ဘာသာစကားအားလုံး')+' ('+new Set(options.map(([l])=>l.split('-')[0])).size+')',''),
+  ...options.map(([l,o])=>new Option((my?o.my:o.en)+' · '+o.count,l)))
+ lang.value=regions.has(previous)?previous:''
+ const g=gender.value
+ gender.replaceChildren(new Option(tr('Any gender|အားလုံး'),''),new Option(tr('Male|အမျိုးသား'),'Male'),new Option(tr('Female|အမျိုးသမီး'),'Female'))
+ gender.value=g
+ searchBox.placeholder=tr('Search name, language or region|အမည်၊ ဘာသာစကား၊ ဒေသ ရှာရန်')
+ styleBox.replaceChildren(...presets.map(([title,r,p],i)=>new Option(tr(title)+' · '+r/100+'× · '+(p>0?'+':'')+p+' Hz',String(i))))
+ const custom=new Option(tr('Custom|စိတ်ကြိုက်'),'custom')
+ custom.disabled=true;styleBox.append(custom);syncStyle()
+ directory=Object.keys(catalog).map(k=>{
+  const l=localeOf(k),g=catalog[k],o=regions.get(l)
+  return {k,l,g,q:norm([k,nameOf(k),o.en,o.my,l==='my-MM'?'မြန်မာ ဗမာ '+(k.includes('Thiha')?'သီဟ':'နီလာ'):''].join(' '))}
+ }).sort((a,b)=>weight(a.l)-weight(b.l)||a.l.localeCompare(b.l)||b.g.localeCompare(a.g)||a.k.localeCompare(b.k))
+ renderVoices(true)
+ if(reset){
+  const selected=$('voices').querySelector('.active')
+  if(selected)$('voices').scrollTop=selected.offsetTop-$('voices').firstElementChild.offsetTop
+ }
+}
+
 function paint(){
  document.documentElement.lang=my?'my':'en';$('locale').textContent=my?'EN':'မြန်မာ'
  document.querySelectorAll('[data-t],[data-i]').forEach(el=>{el.innerHTML=(el.dataset.i?icon(el.dataset.i):'')+(el.dataset.t?tr(el.dataset.t):'')})
@@ -86,7 +223,7 @@ function paint(){
 $('theme').onclick=()=>pref('dark',document.body.classList.toggle('dark'))
 document.body.classList.toggle('dark',pref('dark')==='true')
 $('locale').onclick=()=>{my=!my;pref('lang',my?'my':'en');paint();scriptBox.oninput()}
-lang.onchange=()=>{demo.pause();renderVoices()}
+
 $('speed').onclick=()=>{
  const panel=$('presets')
  panel.hidden=!panel.hidden
@@ -100,27 +237,47 @@ $('file').onchange=async e=>{
  if(scriptBox.value&&!confirm(tr('Replace your text with this file?|ဤဖိုင်ဖြင့် စာသားအစားထိုးမလား။')))return
  try{scriptBox.value=await file.text();scriptBox.oninput()}catch{statusBox.textContent=tr('Could not read this file.|ဖိုင်ဖတ်မရပါ။')}
 }
-rate.oninput=pitch.oninput=()=>{for(let b of $('presets').children)b.classList.toggle('active',b.value===rate.value);$('speed').textContent=rate.value/100+'×';$('hz').textContent=(+pitch.value>0?'+':'')+pitch.value+' Hz'}
-$('reset').onclick=()=>{rate.value=100;pitch.value=0;rate.oninput();voice='my-MM-ThihaNeural';languages();$('autoplay').checked=false}
+rate.oninput=pitch.oninput=()=>{stopSample();syncStyle();for(let b of $('presets').children)b.classList.toggle('active',b.value===rate.value);$('speed').textContent=rate.value/100+'×';$('hz').textContent=(+pitch.value>0?'+':'')+pitch.value+' Hz'}
+$('reset').onclick=()=>{rate.value=100;pitch.value=0;rate.oninput();voice='my-MM-ThihaNeural';languages(true);$('autoplay').checked=false}
 scriptBox.oninput=()=>{$('count').textContent=scriptBox.value.length.toLocaleString('en')+tr(' characters| လုံး');if(!busy)statusBox.textContent=''}
-function sample(){return ({my:'မင်္ဂလာပါ။ ဒီဂျစ်တယ်နက်မှ ကြိုဆိုပါတယ်။ ဒီနေ့မှာ စာသားကနေ အသံဖန်တီးနည်းကို လေ့လာကြပါမယ်။',zh:'你好，欢迎使用我们的语音工作室。',ja:'こんにちは。音声スタジオへようこそ。',ko:'안녕하세요. 음성 스튜디오에 오신 것을 환영합니다.',th:'สวัสดี ยินดีต้อนรับสู่สตูดิโอเสียง',fr:'Bonjour et bienvenue dans notre studio vocal.',es:'Hola, bienvenidos a nuestro estudio de voz.',de:'Hallo und willkommen in unserem Sprachstudio.',hi:'नमस्ते। हमारे स्टूडियो में आपका स्वागत है।'})[lang.value.split('-')[0]]||'Hello, welcome to DigitalNet AI Voice. Turn your words into natural speech.'}
+const samples={
+ af:'Hallo, welkom by die stemateljee.',am:'ሰላም፣ ወደ ድምፅ ስቱዲዮ እንኳን በደህና መጡ።',ar:'مرحبًا بكم في استوديو الصوت. يمكنكم تحويل النص إلى كلام.',az:'Salam, səs studiyasına xoş gəlmisiniz.',
+ bg:'Здравейте, добре дошли в звуковото студио.',bn:'নমস্কার, আমাদের ভয়েস স্টুডিওতে স্বাগতম।',bs:'Zdravo, dobro došli u naš studio.',ca:'Hola, benvinguts al nostre estudi de veu.',cs:'Dobrý den, vítejte v našem zvukovém studiu.',cy:'Helo, croeso i’n stiwdio sain.',
+ da:'Hej, velkommen til vores lydstudie.',de:'Hallo und willkommen in unserem Sprachstudio.',el:'Γεια σας και καλώς ήρθατε στο στούντιο ηχογράφησης.',en:'Hello, welcome to DigitalNet AI Voice. Turn your words into natural speech.',es:'Hola, te damos la bienvenida a nuestro estudio de voz.',et:'Tere tulemast meie helistuudiosse.',
+ fa:'سلام، به استودیوی صدای ما خوش آمدید.',fi:'Hei, tervetuloa äänistudioomme.',fil:'Kumusta, maligayang pagdating sa aming studio.',fr:'Bonjour et bienvenue dans notre studio vocal.',ga:'Dia duit, fáilte go dtí an stiúideo fuaime.',gl:'Ola, benvidos ao noso estudo de voz.',gu:'નમસ્તે, અમારા અવાજના સ્ટુડિયોમાં આપનું સ્વાગત છે.',
+ he:'שלום וברוכים הבאים לאולפן ההקלטות שלנו.',hi:'नमस्ते, हमारे वॉइस स्टूडियो में आपका स्वागत है।',hr:'Pozdrav, dobro došli u naš studio.',hu:'Üdvözöljük a hangstúdiónkban.',id:'Halo, selamat datang di studio suara kami.',is:'Halló, velkomin í hljóðverið okkar.',it:'Ciao, benvenuti nel nostro studio di registrazione.',
+ iu:'ᐊᐃᓐᖓᐃᑦ! ᖃᓄᐃᐱᑦ?',ja:'こんにちは。音声スタジオへようこそ。文章を自然な声で読み上げます。',jv:'Sugeng rawuh ing studio swara kita.',ka:'გამარჯობა, კეთილი იყოს თქვენი მობრძანება ჩვენს სტუდიაში.',kk:'Сәлеметсіз бе, дыбыс студиясына қош келдіңіз.',km:'សួស្តី សូមស្វាគមន៍មកកាន់ស្ទូឌីយោសំឡេងរបស់យើង។',kn:'ನಮಸ್ಕಾರ, ನಮ್ಮ ಧ್ವನಿ ಸ್ಟುಡಿಯೋಗೆ ಸ್ವಾಗತ.',ko:'안녕하세요. 음성 스튜디오에 오신 것을 환영합니다.',
+ lo:'ສະບາຍດີ ຍິນດີຕ້ອນຮັບສູ່ຫ້ອງອັດສຽງຂອງພວກເຮົາ.',lt:'Sveiki atvykę į mūsų garso studiją.',lv:'Sveicināti mūsu skaņu studijā.',mk:'Здраво, добредојдовте во нашето студио.',ml:'നമസ്കാരം, ഞങ്ങളുടെ ശബ്ദ സ്റ്റുഡിയോയിലേക്ക് സ്വാഗതം.',mn:'Сайн байна уу, манай дуу бичлэгийн студид тавтай морилно уу.',mr:'नमस्कार, आमच्या ध्वनिमुद्रण स्टुडिओमध्ये आपले स्वागत आहे.',ms:'Selamat datang ke studio suara kami.',mt:'Merħba fl-istudjo tal-ħoss tagħna.',
+ my:'မင်္ဂလာပါ။ ဒီဂျစ်တယ်နက်မှ ကြိုဆိုပါတယ်။ ဒီနေ့မှာ စာသားကနေ အသံဖန်တီးနည်းကို လေ့လာကြပါမယ်။',nb:'Hei, velkommen til lydstudioet vårt.',ne:'नमस्ते, हाम्रो आवाज स्टुडियोमा स्वागत छ।',nl:'Hallo, welkom in onze geluidsstudio.',pl:'Dzień dobry, witamy w naszym studiu nagrań.',ps:'سلام، زموږ غږیز سټوډیو ته ښه راغلاست.',pt:'Olá, boas-vindas ao nosso estúdio de voz.',
+ ro:'Bună ziua, bine ați venit în studioul nostru.',ru:'Здравствуйте, добро пожаловать в нашу студию звукозаписи.',si:'ආයුබෝවන්, අපගේ හඬ පටිගත කිරීමේ මැදිරියට සාදරයෙන් පිළිගනිමු.',sk:'Dobrý deň, vitajte v našom zvukovom štúdiu.',sl:'Pozdravljeni v našem zvočnem studiu.',so:'Salaan, ku soo dhawoow istuudiyaha codka.',sq:'Përshëndetje, mirë se vini në studion tonë.',sr:'Здраво, добро дошли у наш студио.',su:'Wilujeng sumping di studio sora urang.',sv:'Hej och välkommen till vår ljudstudio.',sw:'Habari, karibu katika studio yetu ya sauti.',
+ ta:'வணக்கம், எங்கள் ஒலிப்பதிவு அரங்கிற்கு வரவேற்கிறோம்.',te:'నమస్కారం, మా స్వర స్టూడియోకు స్వాగతం.',th:'สวัสดีค่ะ ยินดีต้อนรับสู่สตูดิโอเสียงของเรา',tr:'Merhaba, ses stüdyomuza hoş geldiniz.',uk:'Вітаємо у нашій студії звукозапису.',ur:'السلام علیکم، ہمارے صوتی اسٹوڈیو میں خوش آمدید۔',uz:'Salom, ovoz studiyamizga xush kelibsiz.',vi:'Xin chào, chào mừng bạn đến với phòng thu âm của chúng tôi.',zh:'你好，欢迎使用我们的语音工作室。现在可以把文字转换成语音。',zu:'Sawubona, siyakwamukela estudiyo sethu somsindo.'
+}
+function sample(){
+ if(voice.startsWith('iu-Latn-'))return 'Ainngai! Qanuipit?'
+ if(voice.startsWith('th-')&&catalog[voice]==='Male')return 'สวัสดีครับ ยินดีต้อนรับสู่สตูดิโอเสียงของเรา'
+ return samples[voice.split('-')[0]]||samples.en
+}
+
 $('sample').onclick=()=>{if(!scriptBox.value||confirm(tr('Replace your text with a sample?|နမူနာစာသားဖြင့် အစားထိုးမလား။'))){scriptBox.value=sample();scriptBox.oninput()}}
 $('clear').onclick=()=>{if(!busy){checkpoint=null;$('restore').hidden=true;clearDraft().catch(()=>{})}scriptBox.focus();scriptBox.select();if(!document.execCommand('delete'))scriptBox.value='';scriptBox.oninput()}
 paint();rate.oninput();scriptBox.oninput()
+$('reloadVoices').onclick=loadVoices
 async function loadVoices(){
+ $('reloadVoices').hidden=true
  for(let ms of [0,2500,9000]){
   if(ms)await new Promise(resolve=>setTimeout(resolve,ms))
   try{
    const r=await fetch('/voices',{cache:'no-store'})
    if(!r.ok)continue
    const v=await r.json()
-   if(!Object.keys(v).length)continue
+   if(!v||typeof v!=='object'||Array.isArray(v)||!Object.keys(v).length)continue
    catalog=v
    if(!catalog[voice])voice=Object.keys(v)[0]
    languages()
    if(Object.keys(v).length>2)return
   }catch{}
  }
+ $('reloadVoices').hidden=false
 }
 loadVoices()
 const db=new Promise(resolve=>{let r=indexedDB.open('digitalnetVoice',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips',{keyPath:'id'});r.onblocked=r.onerror=()=>resolve(null);r.onsuccess=()=>resolve(r.result)}).catch(()=>null)
@@ -143,14 +300,14 @@ function card(c,history){
  for(let ext of c.cues.length?['mp3','srt','vtt']:['mp3']){
  let link=document.createElement('a');link.innerHTML=icon('down')+ext.toUpperCase();link.download='DigitalNet-'+nameOf(c.voice)+'-'+c.id+'.'+ext
  link.href=ext==='mp3'?a.src:URL.createObjectURL(new Blob([subtitle(c.cues,ext==='vtt')],{type:'text/plain;charset=utf-8'}));buttons.append(link)}
- if(history){let edit=document.createElement('button');edit.innerHTML=icon('edit')+tr('Reuse|ပြန်သုံးမည်');edit.onclick=()=>{scriptBox.value=c.text;scriptBox.oninput();rate.value=c.rate;pitch.value=c.pitch;rate.oninput();if(catalog[c.voice])voice=c.voice;languages();show(false)};buttons.append(edit)
+ if(history){let edit=document.createElement('button');edit.innerHTML=icon('edit')+tr('Reuse|ပြန်သုံးမည်');edit.onclick=()=>{scriptBox.value=c.text;scriptBox.oninput();rate.value=c.rate;pitch.value=c.pitch;rate.oninput();if(catalog[c.voice])voice=c.voice;languages(true);show(false)};buttons.append(edit)
  let del=document.createElement('button');del.innerHTML=icon('trash');del.title=tr('Delete|ဖျက်မည်');del.onclick=async()=>{if(confirm(tr('Delete this result?|ဤဖိုင်ကို ဖျက်မလား။'))){try{await query('delete',c.id);show(true)}catch{del.textContent=tr('Retry|ပြန်ကြိုးစားရန်')}}};buttons.append(del)}
  return div
 }
 let viewNumber=0
 async function show(h){
  const view=++viewNumber
- past=h;demo.pause();document.querySelectorAll('audio').forEach(a=>a.pause());$('past').hidden=!h;$('create').hidden=h;$('studio').classList.toggle('active',!h);$('history').classList.toggle('active',h)
+ past=h;stopSample();document.querySelectorAll('audio').forEach(a=>a.pause());$('past').hidden=!h;$('create').hidden=h;$('studio').classList.toggle('active',!h);$('history').classList.toggle('active',h)
  $('title').textContent=h?tr('Voice history|အသံမှတ်တမ်း'):tr($('title').dataset.t);$('sub').hidden=h
  let items=$('items');release(items)
  if(!h)return
@@ -286,7 +443,7 @@ async function offerRestore(){
    const source=meta.source??c.text
    checkpoint={settings:c,source,parts,audio:list.map(p=>p.blob),elapsed:list.reduce((n,p)=>n+p.blob.size/6,0),cues:list.flatMap(p=>p.cues)}
    if(typeof meta.autoplay==='boolean')$('autoplay').checked=meta.autoplay
-   rate.value=c.rate;pitch.value=c.pitch;rate.oninput();voice=c.voice;languages()
+   rate.value=c.rate;pitch.value=c.pitch;rate.oninput();voice=c.voice;languages(true)
    scriptBox.value=source;scriptBox.oninput();box.hidden=true
    await run(false)
   }catch{statusBox.textContent=tr('Cannot restore the saved audio.|သိမ်းထားသော အသံကို ပြန်ယူ၍ မရပါ။')}
@@ -303,7 +460,7 @@ function waitForRetry(ms,signal){
   signal.addEventListener('abort',cancel,{once:true})
  })
 }
-async function requestPart(c,part,signal,label){
+async function requestPart(c,part,signal,label,preview){
  for(let attempt=0;;attempt++){
   if(signal.aborted)throw Error('cancelled')
   statusBox.textContent=label
@@ -311,7 +468,7 @@ async function requestPart(c,part,signal,label){
   const timeout=new AbortController()
   const abort=()=>timeout.abort()
   signal.addEventListener('abort',abort,{once:true})
-  const timer=setTimeout(abort,165000)
+  const timer=setTimeout(abort,preview?20000:165000)
   try{
    const response=await fetch('/speak',{method:'POST',headers:{'Content-Type':'application/json'},signal:timeout.signal,body:JSON.stringify({text:part,voice:c.voice,rate:c.rate,pitch:c.pitch})})
    if(response.ok){
@@ -322,7 +479,7 @@ async function requestPart(c,part,signal,label){
    if(response.status===429)retry=Number(response.headers.get('Retry-After'))||10
    throw Error(response.status)
   }catch(e){
-   if(signal.aborted||attempt>=3||['400','401','403','413','415'].includes(e.message))throw e
+   if(signal.aborted||attempt>=(preview?1:3)||['400','401','403','413','415'].includes(e.message))throw e
    statusBox.textContent=label+' · '+tr('Retrying in |ပြန်ကြိုးစားမည် ')+retry+'s'
    await waitForRetry(retry*1000,signal)
   }finally{clearTimeout(timer);signal.removeEventListener('abort',abort)}
@@ -331,12 +488,14 @@ async function requestPart(c,part,signal,label){
 $('stop').onclick=()=>controller?.abort()
 async function run(preview){
  if(busy)return
+ $('alternate').hidden=true
  let text=preview?(scriptBox.value.trim()||sample()).slice(0,110).replace(/[\uD800-\uDBFF]$/,''):scriptBox.value.trim()
  statusBox.className=''
  if(!text){statusBox.textContent=tr('Enter your text first.|စာသားထည့်ပေးပါ။');scriptBox.focus();return}
  if(!preview&&!$('restore').hidden&&!confirm(tr('Start over and replace your unfinished audio?|မပြီးသေးသော အသံဖိုင်အစား အသစ်စမလား။')))return
- busy=$('generate').disabled=$('preview').disabled=true;demo.pause();document.querySelectorAll('audio').forEach(a=>a.pause())
+ busy=$('generate').disabled=$('preview').disabled=true;stopSample();document.querySelectorAll('audio').forEach(a=>a.pause())
  controller=new AbortController()
+ if(preview)previewController=controller
  const signal=controller.signal
  let c={text,voice,rate:+rate.value,pitch:+pitch.value}
  $('stop').hidden=false
@@ -353,7 +512,7 @@ async function run(preview){
  while(job.audio.length<job.parts.length){
   let n=job.audio.length,part=job.parts[n]
   let label=preview?tr('Preparing preview…|နမူနာ အသံထုတ်နေသည်…'):tr('Generating audio…|အသံဖန်တီးနေပါသည်…')+' '+(n+1)+' / '+job.parts.length
-  let data=await requestPart(c,part,signal,label)
+  let data=await requestPart(c,part,signal,label,preview)
   if(signal.aborted)throw Error('cancelled')
   const firstCue=job.cues.length
   appendPart(job,part,data)
@@ -373,9 +532,10 @@ async function run(preview){
  }catch(e){
  statusBox.className=signal.aborted?'':'err'
  statusBox.textContent=signal.aborted?tr('Stopped.|ရပ်ထားပါသည်။'):tr('Audio unavailable. Please retry.|အသံမရပါ။ ပြန်ကြိုးစားပါ။')
+ if(!signal.aborted&&(!checkpoint?.audio.length||preview))suggestOther(c.voice)
  if(!preview&&checkpoint?.audio.length)statusBox.textContent+=' '+tr('Keep your text and settings unchanged and press Generate Audio to resume in this tab.|ဤစာမျက်နှာတွင် စာသားနှင့် ဆက်တင် မပြောင်းဘဲ အသံထုတ်မည်ကို နှိပ်၍ ဆက်လုပ်နိုင်ပါသည်။')
  }
- finally{busy=$('generate').disabled=$('preview').disabled=false;$('progress').hidden=$('stop').hidden=true;controller=null}
+ finally{busy=$('generate').disabled=$('preview').disabled=false;$('progress').hidden=$('stop').hidden=true;controller=null;previewController=null}
 }
 $('generate').onclick=()=>run(false);$('preview').onclick=()=>run(true)
 </script></html>

@@ -1,4 +1,4 @@
-import asyncio, time, base64
+import asyncio, time, base64, json
 from pathlib import Path
 from aiohttp import web
 import edge_tts
@@ -6,9 +6,23 @@ from html import unescape
 from collections import defaultdict
 import voice_api
 
-html = Path("index.html").read_text()
+html = Path("index.html").read_text(encoding="utf8")
 voices = {f"my-MM-{v}Neural":g for v,g in [('Thiha','Male'),('Nilar','Female')]}
+cache_path = voice_api.ROOT / 'voice-catalog.json'
+def valid_catalog(items):
+    return (isinstance(items,dict) and len(items)>2 and
+            all(isinstance(k,str) and k.endswith('Neural') and k.count('-')>=2
+                and g in ('Male','Female') for k,g in items.items()))
+
 expires = 0
+try:
+    saved=json.loads(cache_path.read_text(encoding='utf8'))
+    if valid_catalog(saved):
+        voices.clear()
+        voices.update(saved)
+        expires=min(time.time(),cache_path.stat().st_mtime)+21600
+except (OSError,ValueError):
+    pass
 lock = asyncio.Lock()
 slots = asyncio.Semaphore(5)
 requests = defaultdict(list)
@@ -23,13 +37,19 @@ async def catalog(req):
             try:
                 data=await asyncio.wait_for(edge_tts.list_voices(),8)
                 fresh={v['ShortName']:v['Gender'] for v in data}
-                if fresh:
-                    voices.clear()
-                    voices.update(fresh)
+                if not valid_catalog(fresh):raise ValueError('Incomplete voice catalog')
+                voices.clear()
+                voices.update(fresh)
                 expires=time.time()+21600
+                try:
+                    tmp=cache_path.with_suffix('.tmp')
+                    tmp.write_text(json.dumps(fresh),encoding='utf8')
+                    tmp.replace(cache_path)
+                except OSError:
+                    pass
             except Exception:
-                expires=time.time()+45
-    return web.json_response(voices)
+                expires=time.time()+(10 if len(voices)<=2 else 45)
+    return web.json_response(voices,headers={'Cache-Control':'no-store'})
 
 def myanmar_captions(text, words, duration):
     # Use source punctuation and spacing with the voice's word timestamps.

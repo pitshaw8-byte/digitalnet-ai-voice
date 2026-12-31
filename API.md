@@ -1,5 +1,7 @@
 # REST API v1
 
+**Studio v1.1.0** keeps the v1 request format. Use [the voice guide](VOICES.md) to map a style to integer rate and pitch values. For the current catalog, request `GET /api/v1/voices` with your app key. [The 309-voice CSV](DigitalNet-309-Voices.csv) records the release test.
+
 [OpenAPI schema](openapi.json) · [Hosted documentation](https://voice.digitalnetmyanmar.tech/api) · [Client](client.py)
 
 The local base URL is http://localhost:8080/api/v1. Send a Bearer app key with every API call including file downloads. Use the owner key only to manage credentials. Keys belong to a particular installation. Keep them on your backend.
