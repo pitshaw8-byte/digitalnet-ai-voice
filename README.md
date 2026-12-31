@@ -6,6 +6,16 @@ Turn long Burmese scripts into MP3 recordings with synchronized SRT and WebVTT c
 
 > **Privacy** — The third-party edge-tts client sends text to Microsoft's online speech service. Self-hosting runs the studio and queue locally. Synthesis still requires internet access. Review applicable service terms before processing sensitive material.
 
+## Start here
+
+| Goal | First step |
+|---|---|
+| Generate a recording now | [Open the hosted studio](https://voice.digitalnetmyanmar.tech/) and choose Open TXT |
+| Read the Burmese guide | [မြန်မာဘာသာဖြင့် အသုံးပြုနည်း](GUIDE.my.md) |
+| Run your own instance | [Install with Docker Compose](#run-on-a-linux-host) |
+| Connect a backend | [Read the REST guide](API.md) and try [client.py](client.py) |
+| Test a large export | [Download the practice script](Myanmar-100k.txt) and follow the [verification steps](#100000-character-burmese-test) |
+
 ## Features
 
 - Sky-blue interface in English and Burmese, theme switcher, voice previews and local History for up to 50 results.
@@ -19,7 +29,7 @@ Turn long Burmese scripts into MP3 recordings with synchronized SRT and WebVTT c
 Use rootful Docker with Compose v2, Bash, OpenSSL and curl. The service runs as UID 65534. Reserve at least 2 GiB of free disk space plus room for jobs.
 
 ~~~bash
-git clone https://github.com/digitalnet1986-sys/digitalnet-ai-voice.git
+git clone https://github.com/pitshaw8-byte/digitalnet-ai-voice.git
 cd digitalnet-ai-voice
 sudo install -d -m 700 -o 65534 -g 65534 api-data
 ~~~
