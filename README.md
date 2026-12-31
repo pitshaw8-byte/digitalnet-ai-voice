@@ -4,7 +4,11 @@
 
 Turn a UTF-8 script into an MP3 recording with SRT and WebVTT captions. Search for a voice, listen to a sample and choose **Generate Audio**. Long scripts can resume after a refresh.
 
-**[v1.1.0 · Voice library](https://github.com/pitshaw8-byte/digitalnet-ai-voice/releases/tag/v1.1.0)** includes search, gender and language filters, and seven playback styles. The [tested catalog](DigitalNet-309-Voices.csv) contains 309 voices across 75 languages. Burmese has two speakers, Thiha and Nilar. [Compare all 14 Burmese samples](https://github.com/pitshaw8-byte/digitalnet-ai-voice/releases/download/v1.1.0/DigitalNet-Myanmar-Voice-Styles.zip) or [read the voice guide and test results](VOICES.md).
+**[v1.2.0 · Language flags and Burmese defaults](https://github.com/pitshaw8-byte/digitalnet-ai-voice/releases/tag/v1.2.0)** adds 110 country and region flags to the language picker. Studio opens with Thiha and Nilar. Select a region to narrow your search or use the globe to browse [309 voices across 75 languages and 142 locales](DigitalNet-309-Voices.csv).
+
+<img src="docs/language-1440.png" alt="English language picker with Myanmar selected in light mode" width="325"> <img src="docs/language-375.png" alt="Burmese language picker in dark mode at mobile width" width="270">
+
+[Read the voice guide and browser notes](VOICES.md) · [Compare 14 Burmese style samples from v1.1.0](https://github.com/pitshaw8-byte/digitalnet-ai-voice/releases/download/v1.1.0/DigitalNet-Myanmar-Voice-Styles.zip)
 
 > **Privacy** — The third-party edge-tts client sends text to Microsoft's online speech service. Self-hosting runs the studio and queue locally. Synthesis still requires internet access. Review applicable service terms before processing sensitive material.
 
