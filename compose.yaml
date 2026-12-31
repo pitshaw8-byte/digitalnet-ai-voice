@@ -1,7 +1,8 @@
-name: digitalnet-ai-voice
 services:
   digitalnet-ai-voice:
     build: .
+    environment:
+      DN_ORIGIN: "${DN_ORIGIN:-http://localhost:8080}"
     restart: unless-stopped
     stop_grace_period: 45s
     healthcheck:

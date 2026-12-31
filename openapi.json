@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "DigitalNet AI Voice",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Bearer key required. Audio processing uses Microsoft via edge-tts. Use jobs for long text. Output expires 24 hours after completion."
   },
   "servers": [

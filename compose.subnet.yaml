@@ -1,0 +1,5 @@
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: "${DN_SUBNET:?Set DN_SUBNET to a free private CIDR}"

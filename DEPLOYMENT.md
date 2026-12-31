@@ -5,7 +5,7 @@ Start with [local setup](README.md#run-on-a-linux-host). The public package repl
 ## Expose a private or public instance
 
 1. Point your domain at your reverse proxy. Use a dedicated origin at the site root with HTTPS. The studio uses secure browser storage APIs.
-2. In voice_api.py, api.html and openapi.json replace http://localhost:8080 with your external HTTPS origin. Check all three before rebuilding. Keep the local container health probe unchanged.
+2. Put `DN_ORIGIN=https://voice.example.org` in the checkout's .env file, substituting your HTTPS origin without a path. Recreate the container with `docker compose up -d --build`. The served /api, /api/openapi.json and job/download links now share this origin. The static schema in Git still uses localhost. DN_BASE is a separate client setting.
 3. For Caddy on the same Linux host, adapt the following block. The application trusts X-Real-IP for studio limits. Replace any client-provided value at the proxy. Configure trusted upstream proxies separately if using a CDN.
 
 ~~~caddyfile
@@ -20,6 +20,36 @@ voice.example.org {
 5. Run docker compose up -d --build and verify /healthz, /api, /api/ and /api/openapi.json. Check an authenticated short recording, then a multi-part job and all three downloads.
 
 ## Routine checks
+
+Run Compose from the checkout directory. If upgrading an installation that used a custom folder name, set `COMPOSE_PROJECT_NAME=digitalnet-ai-voice` in .env to keep the v1.0.0 project identity. Use a distinct project name for each separate test installation. Avoid sharing a port or data directory between deployments.
+
+### Docker address pool exhausted
+
+If Docker reports “all predefined address pools have been fully subnetted”, keep existing networks intact. Inspect host and VPN routes with `ip -4 route` and Docker ranges with the command below. Choose a **free** private subnet for this service. The example is illustrative.
+
+~~~bash
+docker network inspect $(docker network ls -q) --format '{{range .IPAM.Config}}{{.Subnet}} {{end}}'
+export DN_SUBNET=10.239.198.0/28
+export COMPOSE_FILE=compose.yaml:compose.subnet.yaml
+docker compose config -q
+docker compose up -d --build --wait
+~~~
+
+On Linux, keep DN_SUBNET and COMPOSE_FILE in .env for future Compose commands if using this override. Skip the override on ordinary hosts. Compose needs a free loopback port 8080.
+
+### End-to-end smoke test
+
+On a disposable local installation, run the following from Bash with Python 3.10+. The test sends short public sample text to the online voice provider. It issues and revokes its own temporary keys. Use the owner key from this test installation only. If using a custom DN_ORIGIN, export the same value in this shell first.
+
+~~~bash
+read -rsp 'Temporary local owner key: ' DN_TEST_OWNER
+DN_TEST_OWNER="$DN_TEST_OWNER" python3 smoke_test.py
+unset DN_TEST_OWNER
+~~~
+
+The test covers health, API documentation, the voice catalog, malformed input, authentication, app isolation, synthesis, duplicate submissions, downloads, partial MP3 requests, deletion and revocation.
+
+### Monitoring
 
 ~~~bash
 docker compose ps

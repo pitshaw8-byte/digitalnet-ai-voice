@@ -6,7 +6,14 @@ from pathlib import Path
 from aiohttp import web
 from collections import defaultdict
 
-BASE = 'http://localhost:8080/api/v1'
+DEFAULT_ORIGIN = 'http://localhost:8080'
+ORIGIN = os.environ.get('DN_ORIGIN', DEFAULT_ORIGIN).rstrip('/')
+if not re.fullmatch(r'https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?', ORIGIN):
+    raise ValueError('Set DN_ORIGIN to an HTTP(S) origin without a path')
+BASE = ORIGIN + '/api/v1'
+
+def public_document(name):
+    return Path(name).read_text(encoding='utf8').replace(DEFAULT_ORIGIN, ORIGIN)
 ROOT = Path('/data')
 OWNER = Path('/run/voice-owner').read_text().strip()
 assert re.fullmatch('[a-f0-9]{64}',OWNER)
@@ -348,10 +355,10 @@ async def job(req):
     return web.FileResponse(dest,headers={'Content-Type':types[ext],'Content-Disposition':f'attachment; filename="DigitalNet-{jid}.{ext}"'})
 
 async def documentation(req):
-    return web.Response(text=Path('api.html').read_text(),content_type='text/html',headers={'Referrer-Policy':'no-referrer','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"})
+    return web.Response(text=public_document('api.html'),content_type='text/html',headers={'Referrer-Policy':'no-referrer','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"})
 
 async def schema(req):
-    return web.Response(text=Path('openapi.json').read_text(),content_type='application/json')
+    return web.Response(text=public_document('openapi.json'),content_type='application/json')
 
 def install(app,render,getvoices,choices):
     global synth,catalog,voices

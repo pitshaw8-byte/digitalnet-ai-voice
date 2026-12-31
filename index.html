@@ -248,7 +248,7 @@ async function savePart(job,start){
  try{
   await draftTx(db,true,(jobs,parts)=>{
    if(n===1)parts.delete(partRange(sessionId))
-   jobs.put({settings:job.settings,count:n,updated:Date.now(),total:job.parts.length},sessionId)
+   jobs.put({settings:job.settings,source:job.source,autoplay:$('autoplay').checked,count:n,updated:Date.now(),total:job.parts.length},sessionId)
    parts.put({blob:job.audio[n-1],cues:job.cues.slice(start)},[sessionId,n])
   })
  }catch{job.unsaved=true;await clearDraft().catch(()=>{})}
@@ -283,9 +283,11 @@ async function offerRestore(){
    if(list.length!==meta.count||parts.length!==meta.total||list.some(p=>!p.blob.size||p.blob.size%144))throw Error()
    const c=meta.settings
    if(!catalog[c.voice]){statusBox.textContent=tr('Voice list unavailable. Retry shortly.|အသံစာရင်း မရသေးပါ။ ခဏနေ ပြန်ကြိုးစားပါ။');return}
-   checkpoint={settings:c,parts,audio:list.map(p=>p.blob),elapsed:list.reduce((n,p)=>n+p.blob.size/6,0),cues:list.flatMap(p=>p.cues)}
+   const source=meta.source??c.text
+   checkpoint={settings:c,source,parts,audio:list.map(p=>p.blob),elapsed:list.reduce((n,p)=>n+p.blob.size/6,0),cues:list.flatMap(p=>p.cues)}
+   if(typeof meta.autoplay==='boolean')$('autoplay').checked=meta.autoplay
    rate.value=c.rate;pitch.value=c.pitch;rate.oninput();voice=c.voice;languages()
-   scriptBox.value=c.text;scriptBox.oninput();box.hidden=true
+   scriptBox.value=source;scriptBox.oninput();box.hidden=true
    await run(false)
   }catch{statusBox.textContent=tr('Cannot restore the saved audio.|သိမ်းထားသော အသံကို ပြန်ယူ၍ မရပါ။')}
   finally{$('recover').disabled=false}
@@ -341,6 +343,7 @@ async function run(preview){
  try{
  let match=checkpoint&&Object.keys(c).every(k=>c[k]===checkpoint.settings[k])
  let job=!preview&&match?checkpoint:{settings:{...c},parts:splitText(text),audio:[],elapsed:0,cues:[]}
+ if(!preview)job.source=scriptBox.value
  if(!preview){
   if(!match){$('restore').hidden=true;await clearDraft().catch(()=>{})}
   checkpoint=job
@@ -358,6 +361,7 @@ async function run(preview){
   if(signal.aborted)throw Error('cancelled')
   bar.value=job.audio.length
  }
+ if(!preview)c.text=job.source
  c.blob=new Blob(job.audio,{type:'audio/mpeg'});c.cues=job.cues;c.id=Date.now()
  statusBox.textContent=''
  if(preview){URL.revokeObjectURL(demo.src);demo.src=URL.createObjectURL(c.blob);await demo.play();return}

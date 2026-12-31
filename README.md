@@ -48,11 +48,13 @@ Run this once in a private terminal. Save the printed key in your password manag
   echo "Save this owner key now: $owner"
 )
 docker compose config -q
-docker compose up -d --build
+docker compose up -d --build --wait
 curl -fsS --retry 10 --retry-connrefused http://localhost:8080/healthz
 ~~~
 
 Open [local Studio](http://localhost:8080/) or [local API](http://localhost:8080/api). In **Owner · App key management**, enter your owner key, give the app a name and choose **Create key**. Save the new app key immediately. Use a separate key for each integration.
+
+See [deployment notes](DEPLOYMENT.md) for DN_ORIGIN, existing project names, the optional subnet override and the [end-to-end test](smoke_test.py). Run the test only on a disposable local installation.
 
 ## Connect an application
 
