@@ -42,9 +42,9 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 <div class="field"><textarea id="script" aria-label="Text" spellcheck="false"></textarea><div class="row between"><small id="count">0</small><div class="row"><input type="file" id="file" accept=".txt,text/plain" hidden><button id="upload" class="small blue" data-t="Open TXT|TXT ဖွင့်ရန်"></button><button class="small" id="clear" data-i="trash" data-t="Clear|ရှင်းမည်"></button></div></div></div></div>
 <div class="submit"><button id="generate" class="primary" data-i="wave" data-t="Generate Audio|အသံထုတ်မည်"></button><progress id="progress" hidden></progress><div class="row between"><button hidden class="small border" id="stop" data-t="Stop|ရပ်မည်"></button><div id="status" role="status"></div></div></div></section>
 <section class="card settings"><div class="row between"><h2 data-i="tune" data-t="Voice settings|အသံဆက်တင်"></h2><button class="small" id="reset" data-i="reset" data-t="Reset|မူလအတိုင်း"></button></div>
-<div class="row between libraryTitle"><label for="voiceQuery" data-t="Voice library|အသံစာရင်း"></label><button class="small blue" id="clearFilters" data-t="Show all|အားလုံးပြရန်"></button></div>
-<input type="search" id="voiceQuery" autocomplete="off" spellcheck="false">
-<div class="filters"><select id="language" aria-label="Language"></select><select id="gender" aria-label="Gender"></select></div>
+<div class="row between libraryTitle"><label for="language" data-t="Language|ဘာသာစကား"></label><button class="small blue" id="clearFilters"></button></div>
+<div class="filters"><select id="language"></select><select id="gender" aria-label="Gender"></select></div>
+<input type="search" id="voiceQuery" aria-label="Voice library" autocomplete="off" spellcheck="false">
 <div class="row between counts"><small id="matches" aria-live="polite"></small><button id="reloadVoices" class="blue small" hidden data-t="Retry loading|ပြန်ခေါ်မည်"></button></div>
 <div id="voices" role="group" aria-label="Voices"></div>
 <div class="row between selectedVoice"><strong id="current"></strong><button id="preview" class="small blue" data-i="play" data-t="Preview|နားထောင်ရန်"></button></div>
@@ -136,6 +136,8 @@ function renderVoices(selectMatch=false){
  if(selectMatch&&rows.length&&!rows.some(r=>r.k===voice))voice=rows[0].k
  grid.replaceChildren()
  $('matches').textContent=rows.length+' / '+directory.length+tr(' voices| အသံ')
+ $('clearFilters').textContent=my?'အသံ '+directory.length+' မျိုးလုံးပြရန်':'Show all '+directory.length+' voices'
+ searchBox.placeholder=lang.value?tr('Search voices in this language|ရွေးထားသော ဘာသာစကားအတွင်း ရှာရန်'):tr('Search name, language or region|အမည်၊ ဘာသာစကား၊ ဒေသ ရှာရန်')
  $('clearFilters').disabled=!(searchBox.value||lang.value||gender.value)
  if(!rows.length){
   let msg=document.createElement('small')
@@ -180,11 +182,11 @@ function clearFilters(){
  renderVoices()
 }
 $('clearFilters').onclick=clearFilters
-searchBox.oninput=()=>{lang.value='';filterChanged()}
+searchBox.oninput=filterChanged
 gender.onchange=filterChanged
 lang.onchange=()=>{searchBox.value='';gender.value='';filterChanged()}
 function languages(reset=false){
- const previous=reset?'':lang.value
+ const previous=reset||!lang.options.length?localeOf(voice):lang.value
  if(reset){gender.value='';searchBox.value=''}
  regions=new Map()
  for(const k of Object.keys(catalog)){
@@ -199,7 +201,6 @@ function languages(reset=false){
  const g=gender.value
  gender.replaceChildren(new Option(tr('Any gender|အားလုံး'),''),new Option(tr('Male|အမျိုးသား'),'Male'),new Option(tr('Female|အမျိုးသမီး'),'Female'))
  gender.value=g
- searchBox.placeholder=tr('Search name, language or region|အမည်၊ ဘာသာစကား၊ ဒေသ ရှာရန်')
  styleBox.replaceChildren(...presets.map(([title,r,p],i)=>new Option(tr(title)+' · '+r/100+'× · '+(p>0?'+':'')+p+' Hz',String(i))))
  const custom=new Option(tr('Custom|စိတ်ကြိုက်'),'custom')
  custom.disabled=true;styleBox.append(custom);syncStyle()

@@ -4,8 +4,8 @@
 
 ## Find a voice
 
-1. Start with an empty editor. Search by name, language, region or locale code. Try **နီလာ**, **Andrew**, **Thai** or **en-GB**. The list starts with the two Burmese voices.
-2. Pick a language and then a gender to narrow the results. **Show all** clears the filters. Check the selected name next to **Preview**.
+1. Studio opens with **Burmese (Myanmar)** selected. Choose **Thiha** or **Nilar**, or use **Language** to change the language and region. **Reset** restores Burmese and Thiha.
+2. Search and gender filters apply within the selected language. Choose **All languages** or click **Show all** to search globally by name, language, region or locale code. Try **နီလာ**, **Andrew**, **Thai** or **en-GB**. Check the selected name next to **Preview**.
 3. Preview plays a sample in the selected language when the editor is empty. With a script, it reads the beginning of your text. Switching voices stops the previous preview. Choose a voice suitable for your text. The app does not translate it.
 4. Choose a style or adjust speed and pitch manually. Generate the recording and download MP3, SRT and VTT. History stores the voice and numeric settings.
 

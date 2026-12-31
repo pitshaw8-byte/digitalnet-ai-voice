@@ -20,7 +20,7 @@ Turn a UTF-8 script into an MP3 recording with SRT and WebVTT captions. Search f
 
 ## Features
 
-- The voice library opens on all voices with Burmese first. Search by voice, locale or country, or filter by language and gender. Use **Show all** to clear filters. Check the selected voice beside **Preview** before rendering. With an empty editor, Preview plays a sample for the selected language.
+- Studio opens with Burmese selected and shows Thiha and Nilar. Choose another language and region to browse its voices. Choose **All languages** or **Show all** to search the entire library. **Reset** returns to Burmese and Thiha. With an empty editor, Preview plays a sample for the selected language.
 - Natural, Narration, News, Bright, Deep, Soft and Slow reading are speed and pitch presets. They use the selected speaker. To reproduce the sound via the API, send that voice ID and the displayed rate and pitch. For example, Narration uses rate 90 and pitch -6.
 - The voice list comes from the upstream service. The server stores the last successful catalog in the data directory for restarts. The list and language support can change. Audio generation still needs internet access.
 - Sky-blue interface in English and Burmese, theme switcher, voice previews and local History for up to 50 results.
